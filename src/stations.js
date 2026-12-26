@@ -9,7 +9,7 @@ const routes = {
   SG: ['SG', '#b88a11', 'Setagaya Line', '世田谷線', 'せたがやせん'],
   HS: ['HS', '#17699a', 'Hanshin Main Line', '阪神本線', 'はんしんほんせん'],
   P: ['P', '#204d80', 'JR Yumesaki Line', 'JRゆめ咲線', 'ジェイアールゆめさきせん'],
-  A: ['A', '#bc525c', 'Asakusa Line', '浅草線', 'あさくさせん'],
+  A: ['A', '#bc525c', 'Toei Asakusa Line', '都営浅草線', 'とえいあさくさせん'],
   B: ['B', '#155c9d', 'Yokohama Blue Line', '横浜市営地下鉄ブルーライン', 'よこはましえいちかてつブルーライン'],
   C: ['C', '#138456', 'Chiyoda Line', '千代田線', 'ちよだせん'],
   E: ['E', '#be276b', 'Ōedo Line', '大江戸線', 'おおえどせん'],
@@ -31,13 +31,15 @@ const routes = {
   JA: ['JA', '#198064', 'Saikyō Line', '埼京線', 'さいきょうせん'],
   JB: ['JB', '#a47c10', 'Chūō–Sōbu Line', '中央・総武線', 'ちゅうおう・そうぶせん'],
   JC: ['JC', '#d6571e', 'Chūō Rapid Line', '中央線快速', 'ちゅうおうせんかいそく'],
+  JCO: ['JC', '#487f38', 'Ōme Line', '青梅線', 'おうめせん'],
   JE: ['JE', '#bd304d', 'Keiyō Line', '京葉線', 'けいようせん'],
   JH: ['JH', '#437d2e', 'Yokohama Line', '横浜線', 'よこはません'],
   JI: ['JI', '#a47c10', 'Tsurumi Line', '鶴見線', 'つるみせん'],
   JJ: ['JJ', '#298461', 'Jōban Rapid Line', '常磐線快速', 'じょうばんせんかいそく'],
   JK: ['JK', '#1c84a9', 'Keihin–Tōhoku Line', '京浜東北線', 'けいひんとうほくせん'],
   JKR: ['JK', '#1c84a9', 'Negishi Line', '根岸線', 'ねぎしせん'],
-  JN: ['JN', '#af8613', 'Nambu Line', '南武線', 'なんぶせん'],
+  JM: ['JM', '#bc522a', 'Musashino Line', '武蔵野線', 'むさしのせん'],
+  JN: ['JN', '#af8613', 'JR Nambu Line', 'JR南武線', 'ジェイアールなんぶせん'],
   JO: ['JO', '#255d9c', 'Yokosuka Line', '横須賀線', 'よこすかせん'],
   JOS: ['JO', '#255d9c', 'Sōbu Rapid Line', '総武線快速', 'そうぶせんかいそく'],
   JS: ['JS', '#a83049', 'Shōnan–Shinjuku Line', '湘南新宿ライン', 'しょうなんしんじゅくライン'],
@@ -62,6 +64,7 @@ const routes = {
   KKU: ['KK', '#2672a1', 'Keikyū Kurihama Line', '京急久里浜線', 'けいきゅうくりはません'],
   KKZ: ['KK', '#2672a1', 'Keikyū Zushi Line', '京急逗子線', 'けいきゅうずしせん'],
   KO: ['KO', '#ae3768', 'Keiō Line', '京王線', 'けいおうせん'],
+  KOS: ['KO', '#ae3768', 'Keiō Sagamihara Line', '京王相模原線', 'けいおうさがみはらせん'],
   KS: ['KS', '#276197', 'Keisei Main Line', '京成本線', 'けいせいほんせん'],
   KOA: ['KS', '#276197', 'Keisei Oshiage Line', '京成押上線', 'けいせいおしあげせん'],
   M: ['M', '#cb3b3f', 'Marunouchi Line', '丸ノ内線', 'まるのうちせん'],
@@ -75,11 +78,12 @@ const routes = {
   PL: ['P', '#42864c', 'Port Liner', 'ポートライナー', 'ポートライナー'],
   R: ['R', '#246c91', 'Rinkai Line', 'りんかい線', 'りんかいせん'],
   RI: ['R', '#2c827a', 'Rokkō Island Line', '六甲アイランド線', 'ろっこうアイランドせん'],
-  S: ['S', '#677d26', 'Shinjuku Line', '新宿線', 'しんじゅくせん'],
+  S: ['S', '#677d26', 'Toei Shinjuku Line', '都営新宿線', 'とえいしんじゅくせん'],
   SA: ['SA', '#b43c82', 'Tokyo Sakura Tram', '東京さくらトラム', 'とうきょうさくらトラム'],
   SH: ['SH', '#8655a2', 'Tōkyū Shin-Yokohama Line', '東急新横浜線', 'とうきゅうしんよこはません'],
   SK: ['新', '#29734d', 'JR East Shinkansen', 'JR東日本の新幹線', 'ジェイアールひがしにほんの しんかんせん'],
   SI: ['SI', '#b17124', 'Seibu Ikebukuro Line', '西武池袋線', 'せいぶいけぶくろせん'],
+  SIY: ['SI', '#b17124', 'Seibu Yūrakuchō Line', '西武有楽町線', 'せいぶゆうらくちょうせん'],
   SL: ['SL', '#7d4590', 'Yokohama Seaside Line', '横浜シーサイドライン', 'よこはまシーサイドライン'],
   SO: ['SO', '#24568f', 'Sōtetsu Main Line', '相鉄本線', 'そうてつほんせん'],
   SR: ['S', '#22758a', 'Sennichimae Line', '千日前線', 'せんにちまえせん'],
@@ -90,6 +94,7 @@ const routes = {
   SYR: ['SY', '#af5237', 'Sanyō Railway Main Line', '山陽電鉄本線', 'さんようでんてつほんせん'],
   T: ['T', '#1883a9', 'Tōzai Line', '東西線', 'とうざいせん'],
   TM: ['TM', '#9b417d', 'Tōkyū Tamagawa Line', '東急多摩川線', 'とうきゅうたまがわせん'],
+  TT: ['TT', '#9f6135', 'Tama Monorail', '多摩モノレール', 'たまモノレール'],
   TX: ['TX', '#4d4d8b', 'Tsukuba Express', 'つくばエクスプレス', 'つくばエクスプレス'],
   TJ: ['TJ', '#246080', 'Tōbu Tōjō Line', '東武東上線', 'とうぶとうじょうせん'],
   TN: ['T', '#803b8e', 'Tanimachi Line', '谷町線', 'たにまちせん'],
@@ -101,7 +106,8 @@ const routes = {
 
 export const originalGameLines = ['TY', 'MM', 'JY', 'Z', 'DT', 'OM', 'SG', 'HS', 'P']
 export const preKobeGameLines = [...originalGameLines, 'KK', 'KKA']
-export const gameLines = [...preKobeGameLines, 'AJC']
+export const gameLinesV2 = [...preKobeGameLines, 'AJC']
+export const gameLines = [...gameLinesV2, 'G', 'MG', 'TM', 'JN', 'F', 'S', 'A']
 export const lines = Object.fromEntries(Object.entries(routes).map(([id, [badge, color, romaji, name, kanaName]]) =>
   [id, { id, badge, color, romaji, name, kanaName }],
 ))
@@ -139,8 +145,8 @@ const stationRows = `
 
 東京|とうきょう|Tōkyō|JY JK JC JT JU JO JOS JE M SK ST
 神田|かんだ|Kanda|JY JK JC G
-秋葉原|あきはばら|Akihabara|JY JK JB H TX
-御徒町|おかちまち|Okachimachi|JY JK G H E
+秋葉原|あきはばら|Akihabara|JY JK JB H TX ~S
+御徒町|おかちまち|Okachimachi|JY JK ~G H E
 上野|うえの|Ueno|JY JK JU JJ G H KS SK
 鶯谷|うぐいすだに|Uguisudani|JY JK
 日暮里|にっぽり|Nippori|JY JK JJ KS NT
@@ -155,27 +161,27 @@ const stationRows = `
 新大久保|しんおおくぼ|Shin-ōkubo|JY
 新宿|しんじゅく|Shinjuku|JY JA JS JC JB M S E KO OH
 代々木|よよぎ|Yoyogi|JY JB E
-原宿|はらじゅく|Harajuku|JY C F
+原宿|はらじゅく|Harajuku|JY C ~F
 恵比寿|えびす|Ebisu|JY JA JS H
 目黒|めぐろ|Meguro|JY MG N I
 五反田|ごたんだ|Gotanda|JY IK A
 大崎|おおさき|Ōsaki|JY JA JS R
 品川|しながわ|Shinagawa|JY JK JT JU JO JJ KK ST
 高輪ゲートウェイ|たかなわゲートウェイ|Takanawa Gētowei|JY JK|Takanawa Gateway
-田町|たまち|Tamachi|JY JK A I
-浜松町|はままつちょう|Hamamatsuchō|JY JK MO A E
+田町|たまち|Tamachi|JY JK ~A I
+浜松町|はままつちょう|Hamamatsuchō|JY JK MO ~A E
 新橋|しんばし|Shimbashi|JY JK JT JO G A U
 有楽町|ゆうらくちょう|Yūrakuchō|JY JK Y H C I
 
 表参道|おもてさんどう|Omote-sandō|Z G C
 青山一丁目|あおやまいっちょうめ|Aoyama-itchōme|Z G E
-永田町|ながたちょう|Nagatachō|Z Y N G M
+永田町|ながたちょう|Nagatachō|Z Y N ~G M
 半蔵門|はんぞうもん|Hanzōmon|Z
 九段下|くだんした|Kudanshita|Z T S
 神保町|じんぼうちょう|Jimbōchō|Z I S
 大手町|おおてまち|Ōtemachi|Z M T C I
 三越前|みつこしまえ|Mitsukoshimae|Z G JOS
-水天宮前|すいてんぐうまえ|Suitengūmae|Z H A
+水天宮前|すいてんぐうまえ|Suitengūmae|Z H ~A
 清澄白河|きよすみしらかわ|Kiyosumi-shirakawa|Z E
 住吉|すみよし|Sumiyoshi|Z S
 錦糸町|きんしちょう|Kinshichō|Z JB JOS
@@ -189,7 +195,7 @@ const stationRows = `
 二子玉川|ふたこたまがわ|Futako-tamagawa|DT OM
 二子新地|ふたこしんち|Futako-shinchi|DT OM
 高津|たかつ|Takatsu|DT OM
-溝の口|みぞのくち|Mizonokuchi|DT OM JN
+溝の口|みぞのくち|Mizonokuchi|DT OM ~JN
 梶が谷|かじがや|Kajigaya|DT
 宮崎台|みやざきだい|Miyazakidai|DT
 宮前平|みやまえだいら|Miyamaedaira|DT
@@ -284,7 +290,7 @@ const stationRows = `
 京急蒲田|けいきゅうかまた|Keikyū Kamata|KK KKA
 雑色|ぞうしき|Zōshiki|KK
 六郷土手|ろくごうどて|Rokugō-dote|KK
-京急川崎|けいきゅうかわさき|Keikyū Kawasaki|KK KKD JT JK JN
+京急川崎|けいきゅうかわさき|Keikyū Kawasaki|KK KKD JT JK ~JN
 八丁畷|はっちょうなわて|Hatchō-nawate|KK JN
 鶴見市場|つるみいちば|Tsurumi-ichiba|KK
 京急鶴見|けいきゅうつるみ|Keikyū Tsurumi|KK JK JI
@@ -365,12 +371,114 @@ const stationRows = `
 御着|ごちゃく|Gochaku|AJC
 東姫路|ひがしひめじ|Higashi-himeji|AJC
 姫路|ひめじ|Himeji|AJC JRSY JRJ JRK SSY SYR
+
+外苑前|がいえんまえ|Gaienmae|G
+赤坂見附|あかさかみつけ|Akasaka-mitsuke|G M ~Z ~Y ~N
+溜池山王|ためいけさんのう|Tameike-sannō|G N ~C ~M
+虎ノ門|とらのもん|Toranomon|G ~H
+銀座|ぎんざ|Ginza|G M H
+京橋|きょうばし|Kyōbashi|G ~A
+日本橋|にほんばし|Nihombashi|G A T
+末広町|すえひろちょう|Suehirochō|G
+上野広小路|うえのひろこうじ|Ueno-hirokōji|G ~JY ~JK ~H ~E
+稲荷町|いなりちょう|Inarichō|G
+田原町|たわらまち|Tawaramachi|G
+浅草|あさくさ|Asakusa|G A TS
+
+不動前|ふどうまえ|Fudōmae|MG
+武蔵小山|むさしこやま|Musashi-koyama|MG
+西小山|にしこやま|Nishi-koyama|MG
+洗足|せんぞく|Senzoku|MG
+奥沢|おくさわ|Okusawa|MG
+
+沼部|ぬまべ|Numabe|TM
+鵜の木|うのき|Unoki|TM
+下丸子|しもまるこ|Shimomaruko|TM
+武蔵新田|むさしにった|Musashi-nitta|TM
+矢口渡|やぐちのわたし|Yaguchi-no-watashi|TM
+蒲田|かまた|Kamata|TM IK JK
+
+川崎|かわさき|Kawasaki|JN JT JK ~KK KKD
+尻手|しって|Shitte|JN
+矢向|やこう|Yakō|JN
+鹿島田|かしまだ|Kashimada|JN ~JO ~JS
+平間|ひらま|Hirama|JN
+向河原|むかいがわら|Mukaigawara|JN
+武蔵中原|むさしなかはら|Musashi-nakahara|JN
+武蔵新城|むさししんじょう|Musashi-shinjō|JN
+武蔵溝ノ口|むさしみぞのくち|Musashi-mizonokuchi|JN ~DT ~OM
+津田山|つだやま|Tsudayama|JN
+久地|くじ|Kuji|JN
+宿河原|しゅくがわら|Shukugawara|JN
+登戸|のぼりと|Noborito|JN OH
+中野島|なかのしま|Nakanoshima|JN
+稲田堤|いなだづつみ|Inadazutsumi|JN ~KOS
+矢野口|やのくち|Yanokuchi|JN
+稲城長沼|いなぎながぬま|Inagi-naganuma|JN
+南多摩|みなみたま|Minami-tama|JN
+府中本町|ふちゅうほんまち|Fuchū-hommachi|JN JM
+分倍河原|ぶばいがわら|Bubaigawara|JN KO
+西府|にしふ|Nishifu|JN
+谷保|やほ|Yaho|JN
+矢川|やがわ|Yagawa|JN
+西国立|にしくにたち|Nishi-kunitachi|JN
+立川|たちかわ|Tachikawa|JN JC JCO ~TT
+川崎新町|かわさきしんまち|Kawasaki-shimmachi|JN
+小田栄|おださかえ|Odasakae|JN
+浜川崎|はまかわさき|Hama-kawasaki|JN JI
+
+和光市|わこうし|Wakōshi|F Y TJ
+地下鉄成増|ちかてつなります|Chikatetsu-narimasu|F Y ~TJ
+地下鉄赤塚|ちかてつあかつか|Chikatetsu-akatsuka|F Y ~TJ
+平和台|へいわだい|Heiwadai|F Y
+氷川台|ひかわだい|Hikawadai|F Y
+小竹向原|こたけむかいはら|Kotake-mukaihara|F Y SIY
+千川|せんかわ|Senkawa|F Y
+要町|かなめちょう|Kanamechō|F Y
+雑司が谷|ぞうしがや|Zōshigaya|F ~SA
+西早稲田|にしわせだ|Nishi-waseda|F
+東新宿|ひがししんじゅく|Higashi-shinjuku|F E
+新宿三丁目|しんじゅくさんちょうめ|Shinjuku-sanchōme|F S M
+北参道|きたさんどう|Kita-sandō|F
+明治神宮前|めいじじんぐうまえ|Meiji-jingūmae|F C ~JY
+
+曙橋|あけぼのばし|Akebonobashi|S
+市ヶ谷|いちがや|Ichigaya|S Y N JB
+小川町|おがわまち|Ogawamachi|S ~M ~C
+岩本町|いわもとちょう|Iwamotochō|S ~H ~JY ~JK ~JB ~TX
+馬喰横山|ばくろよこやま|Bakuro-yokoyama|S ~A ~JOS
+浜町|はまちょう|Hamachō|S
+森下|もりした|Morishita|S E
+菊川|きくかわ|Kikukawa|S
+西大島|にしおおじま|Nishi-ōjima|S
+大島|おおじま|Ōjima|S
+東大島|ひがしおおじま|Higashi-ōjima|S
+船堀|ふなぼり|Funabori|S
+一之江|いちのえ|Ichinoe|S
+瑞江|みずえ|Mizue|S
+篠崎|しのざき|Shinozaki|S
+本八幡|もとやわた|Motoyawata|S JB ~KS
+
+西馬込|にしまごめ|Nishi-magome|A
+馬込|まごめ|Magome|A
+戸越|とごし|Togoshi|A ~IK
+高輪台|たかなわだい|Takanawadai|A
+三田|みた|Mita|A I ~JY ~JK
+大門|だいもん|Daimon|A E ~JY ~JK ~MO
+東銀座|ひがしぎんざ|Higashi-ginza|A H
+宝町|たからちょう|Takarachō|A ~G
+人形町|にんぎょうちょう|Ningyōchō|A H ~Z
+東日本橋|ひがしにほんばし|Higashi-nihombashi|A ~S ~JOS
+浅草橋|あさくさばし|Asakusabashi|A JB
+蔵前|くらまえ|Kuramae|A E
+本所吾妻橋|ほんじょあづまばし|Honjo-azumabashi|A
 `
 
 export function toHiragana(text) {
   return text.replace(/[ァ-ヶ]/g, (letter) => String.fromCharCode(letter.charCodeAt(0) - 0x60))
 }
 
+// Playable names need at least one hidden kana between the first and last.
 export const stations = stationRows.trim().split(/\n+/).map((row) => {
   const [name, kanaName, romaji, routeIds, signName] = row.split('|')
   const codes = routeIds.split(' ')
@@ -380,7 +488,7 @@ export const stations = stationRows.trim().split(/\n+/).map((row) => {
   // The first route distinguishes different stations that share a name.
   const id = `${routes[0]}:${name}`
   return { id, name, kanaName, kana, romaji, signName, routes, playableLines }
-})
+}).filter(({ kana }) => [...kana].length >= 3)
 
 export function playableStations(lineIds, disabledStations) {
   return stations.filter((station) =>

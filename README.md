@@ -1,25 +1,27 @@
 # Station Names
 
-A touch-friendly flashcard game with 245 Japanese railway stations across 12
-lines and an English, Swedish, or Japanese interface.
+A touch-friendly flashcard game with 327 Japanese railway stations across 19
+lines. The interface is available in English, Swedish, standard Japanese, and
+kana-only Japanese.
 
 Guess from the first and last kana, ask for a train-line clue, or reveal the
 answer.
 
-Choose **Start** on the opening screen to play.
+The opening screen cycles through illustrated trains from all 19 lines. Choose
+**Start** to play.
 
 ## Play it
 
-[Play it directly on GitHub Pages](https://johanokl.github.io/station-names/)
+[Play it directly on GitHub Pages.](https://johanokl.github.io/station-names/)
 
 ## Settings
 
 In **Settings**, choose the lines to play or open **Stations** to exclude
 individual cards. Search by name or browse by line. The browser saves your
-selected language, lines, and station exclusions.
+selected language, lines, station exclusions, and splash screen preference.
 
-The splash screen can be skipped on future visits by pressing
-**Hide splash screen** and brought back in **Settings → Display**.
+Check **Hide splash screen** to skip the opening screen on future visits. To
+bring it back, turn on **Show splash screen** in **Settings → Display**.
 
 ## Implementation
 
@@ -54,13 +56,20 @@ installation](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/
 
 ## Station data
 
-- [Tokyu](https://www.tokyu.co.jp/railway/map/)
-- [Minatomirai Railway](https://www.mm21railway.co.jp/global/english/info/)
-- [JR East](https://media.jreast.co.jp/articles/1214)
-- [Tokyo Metro](https://www.tokyometro.jp/lang_en/station/line_hanzomon/index.html)
+- Tokyu Toyoko, Den-en-toshi, Oimachi, Setagaya, Meguro, and Tamagawa lines.
+  [Tokyu route map](https://www.tokyu.co.jp/railway/map/)
+- [Minatomirai Line](https://www.mm21railway.co.jp/global/english/info/)
+- JR East Yamanote Line and Nambu Line, including the Hama-Kawasaki branch.
+  [Yamanote Line](https://media.jreast.co.jp/articles/1214),
+  [Nambu Line](https://www.jreast.co.jp/press/2018/20181213.pdf#page=7),
+  [Nambu branch](https://www.jreast.co.jp/press/2023/yokohama/20230724_y1.pdf#page=1)
+- Tokyo Metro Hanzomon Line, Ginza Line, and Fukutoshin Line.
+  [Tokyo Metro routes](https://www.tokyometro.jp/en/route_station/index.html)
+- Toei Shinjuku Line and Toei Asakusa Line.
+  [Toei subway stations](https://www.kotsu.metro.tokyo.jp/eng/subway_stations/)
 - [Hanshin Main Line](https://hanshin.co.jp/station/)
-- [JR West](https://www.jr-odekake.net/eki/pdf/stationnumber.pdf)
-- [Keikyū](https://www.keikyu.co.jp/ride/kakueki/)
+- [JR West Kobe and Yumesaki lines](https://www.jr-odekake.net/station/pdf/ubn.pdf)
+- [Keikyu Main Line and Airport Line](https://www.keikyu.co.jp/ride/kakueki/)
 
 ## License
 

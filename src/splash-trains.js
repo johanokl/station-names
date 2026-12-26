@@ -12,6 +12,13 @@ export const trainModels = {
   KK: { model: '2100', cars: 8, length: 200, accent: '#b4393b', trim: '#e2ba92', body: '#b4393b', doors: 2, nose: 19, belt: [36, 26, '#f0dcb0'] },
   KKA: { model: '1000', cars: 8, length: 200, accent: '#c13742', trim: '#ecd2a6', doors: 3, nose: 13 },
   AJC: { model: '225', cars: 8, accent: '#446f8f', trim: '#b98b54', body: '#d3d0c5', doors: 3, nose: 25 },
+  G: { model: '1000', cars: 6, length: 178, doors: 3, body: '#e9bb42', accent: '#c88725', trim: '#f1d580', nose: 12, belt: [62, 8] },
+  MG: { model: '3020', cars: 8, accent: '#35a0c3', trim: '#8fd3de', nose: 24 },
+  TM: { model: '7000', cars: 3, length: 200, doors: 3, accent: '#3b8962', trim: '#a0c368', nose: 17 },
+  JN: { model: 'E233-8000', cars: 6, accent: '#d8a625', trim: '#d67a39', nose: 15 },
+  F: { model: '17000', cars: 10, accent: '#795042', trim: '#c2a452', nose: 21 },
+  S: { model: '10-300', cars: 10, accent: '#84a847', trim: '#3f739b', nose: 14 },
+  A: { model: '5500', cars: 8, length: 200, doors: 3, body: '#e6e2d9', accent: '#b44552', trim: '#df9a9f', nose: 23 },
 }
 
 const height = 96

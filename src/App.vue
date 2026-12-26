@@ -4,7 +4,7 @@ import { computed, nextTick, ref, shallowReactive, watch } from 'vue'
 import LineLabel from './LineLabel.vue'
 import SettingsDialog from './SettingsDialog.vue'
 import SplashScreen from './SplashScreen.vue'
-import { gameLines, lines, originalGameLines, playableStations, preKobeGameLines, stations } from './stations.js'
+import { gameLines, gameLinesV2, lines, originalGameLines, playableStations, preKobeGameLines, stations } from './stations.js'
 import { kanaJapanese, languages, strings } from './strings.js'
 
 const storageKey = 'station-names-settings'
@@ -18,10 +18,9 @@ try {
 const language = ref(Object.hasOwn(languages, saved?.language) ? saved.language : 'en')
 const savedLines = Array.isArray(saved?.lines) ? saved.lines : gameLines
 // Expand the old all-lines selection while keeping saved custom selections.
-const priorLines = saved?.version ? preKobeGameLines : originalGameLines
 const hasRemovedLines = savedLines.some((id) => !gameLines.includes(id))
-const oldDefaults = ((saved?.version ?? 0) < 2 || hasRemovedLines) &&
-  priorLines.every((id) => savedLines.includes(id))
+const previousDefaults = [originalGameLines, preKobeGameLines, hasRemovedLines ? preKobeGameLines : gameLinesV2]
+const oldDefaults = previousDefaults[saved?.version ?? 0]?.every((id) => savedLines.includes(id))
 const enabled = ref(oldDefaults ? [...gameLines] : gameLines.filter((id) => savedLines.includes(id)))
 const savedDisabled = new Set(Array.isArray(saved?.disabledStations) ? saved.disabledStations : [])
 const disabled = ref(new Set(stations.map((station) => station.id).filter((id) => savedDisabled.has(id))))
@@ -50,7 +49,7 @@ watch([language, enabled, disabled, splashEnabled], () => {
   document.title = copy.value.brand
   try {
     localStorage.setItem(storageKey, JSON.stringify({
-      version: 2,
+      version: 3,
       language: language.value,
       lines: enabled.value,
       disabledStations: [...disabled.value],
