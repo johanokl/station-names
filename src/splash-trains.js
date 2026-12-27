@@ -1,3 +1,5 @@
+const jrWest323 = { model: '323', cars: 8, accent: '#cd6d37', trim: '#efae55', doorColor: '#d58c63', doors: 3 }
+
 // One representative formation per route.
 export const trainModels = {
   TY: { model: '5050', cars: 8, accent: '#b63351', trim: '#e891a0' },
@@ -8,7 +10,7 @@ export const trainModels = {
   OM: { model: '6020', cars: 7, accent: '#d3742f', trim: '#ecad55', nose: 24 },
   SG: { model: '300', accent: '#1c6754', trim: '#eccd8a', body: '#e6d7ae', doorColor: '#ddcea7', length: 150, cars: 2, doors: 2, belt: [58, 25] },
   HS: { model: '5700', cars: 4, accent: '#236c9d', trim: '#6aacc3', doorColor: '#acccd6' },
-  P: { model: '323', cars: 8, accent: '#cd6d37', trim: '#efae55', doorColor: '#d58c63', doors: 3 },
+  P: jrWest323,
   KK: { model: '2100', cars: 8, length: 200, accent: '#b4393b', trim: '#e2ba92', body: '#b4393b', doors: 2, nose: 19, belt: [36, 26, '#f0dcb0'] },
   KKA: { model: '1000', cars: 8, length: 200, accent: '#c13742', trim: '#ecd2a6', doors: 3, nose: 13 },
   AJC: { model: '225', cars: 8, accent: '#446f8f', trim: '#b98b54', body: '#d3d0c5', doors: 3, nose: 25 },
@@ -19,6 +21,9 @@ export const trainModels = {
   F: { model: '17000', cars: 10, accent: '#795042', trim: '#c2a452', nose: 21 },
   S: { model: '10-300', cars: 10, accent: '#84a847', trim: '#3f739b', nose: 14 },
   A: { model: '5500', cars: 8, length: 200, doors: 3, body: '#e6e2d9', accent: '#b44552', trim: '#df9a9f', nose: 23 },
+  SI: { model: '40000', cars: 10, accent: '#489bc3', trim: '#83b96a', nose: 26 },
+  JRO: jrWest323,
+  SS: { model: '2000', cars: 8, body: '#edc645', accent: '#d2a63c', trim: '#f3d77b', doorColor: '#ecc855', nose: 11, belt: [74, 4, '#8e8b80'] },
 }
 
 const height = 96

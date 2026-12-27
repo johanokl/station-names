@@ -1,13 +1,13 @@
 # Station Names
 
-A touch-friendly flashcard game with 327 Japanese railway stations across 19
+A touch-friendly flashcard game with 398 Japanese railway stations across 22
 lines. The interface is available in English, Swedish, standard Japanese, and
 kana-only Japanese.
 
 Guess from the first and last kana, ask for a train-line clue, or reveal the
 answer.
 
-The opening screen cycles through illustrated trains from all 19 lines. Choose
+The opening screen cycles through illustrated trains from all 22 lines. Choose
 **Start** to play.
 
 ## Play it
@@ -68,8 +68,10 @@ installation](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/
 - Toei Shinjuku Line and Toei Asakusa Line.
   [Toei subway stations](https://www.kotsu.metro.tokyo.jp/eng/subway_stations/)
 - [Hanshin Main Line](https://hanshin.co.jp/station/)
-- [JR West Kobe and Yumesaki lines](https://www.jr-odekake.net/station/pdf/ubn.pdf)
+- [JR West Osaka Loop, Kobe, and Yumesaki lines](https://www.jr-odekake.net/station/pdf/ubn.pdf)
 - [Keikyu Main Line and Airport Line](https://www.keikyu.co.jp/ride/kakueki/)
+- Seibu Ikebukuro Line from Ikebukuro to Agano and Seibu Shinjuku Line from
+  Seibu-Shinjuku to Hon-Kawagoe. [Seibu Railway station guide](https://www.seiburailway.jp/railway/station/)
 
 ## License
 

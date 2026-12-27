@@ -4,7 +4,10 @@ import { computed, nextTick, ref, shallowReactive, watch } from 'vue'
 import LineLabel from './LineLabel.vue'
 import SettingsDialog from './SettingsDialog.vue'
 import SplashScreen from './SplashScreen.vue'
-import { gameLines, gameLinesV2, lines, originalGameLines, playableStations, preKobeGameLines, stations } from './stations.js'
+import {
+  gameLines, gameLinesV2, gameLinesV3, gameLinesV4, gameLinesV5, lines,
+  originalGameLines, playableStations, preKobeGameLines, stations,
+} from './stations.js'
 import { kanaJapanese, languages, strings } from './strings.js'
 
 const storageKey = 'station-names-settings'
@@ -19,7 +22,14 @@ const language = ref(Object.hasOwn(languages, saved?.language) ? saved.language 
 const savedLines = Array.isArray(saved?.lines) ? saved.lines : gameLines
 // Expand the old all-lines selection while keeping saved custom selections.
 const hasRemovedLines = savedLines.some((id) => !gameLines.includes(id))
-const previousDefaults = [originalGameLines, preKobeGameLines, hasRemovedLines ? preKobeGameLines : gameLinesV2]
+const previousDefaults = [
+  originalGameLines,
+  preKobeGameLines,
+  hasRemovedLines ? preKobeGameLines : gameLinesV2,
+  gameLinesV3,
+  gameLinesV4,
+  gameLinesV5,
+]
 const oldDefaults = previousDefaults[saved?.version ?? 0]?.every((id) => savedLines.includes(id))
 const enabled = ref(oldDefaults ? [...gameLines] : gameLines.filter((id) => savedLines.includes(id)))
 const savedDisabled = new Set(Array.isArray(saved?.disabledStations) ? saved.disabledStations : [])
@@ -49,7 +59,7 @@ watch([language, enabled, disabled, splashEnabled], () => {
   document.title = copy.value.brand
   try {
     localStorage.setItem(storageKey, JSON.stringify({
-      version: 3,
+      version: 6,
       language: language.value,
       lines: enabled.value,
       disabledStations: [...disabled.value],
@@ -205,35 +215,45 @@ resetGame()
         </div>
       </section>
 
-      <div class="reveal-controls">
-        <button class="button" type="button" aria-controls="station-lines" :aria-expanded="showLines" @click="showLines = !showLines">
-          <Route :size="19" aria-hidden="true" />
-          {{ showLines ? copy.hideLines : copy.showLines }}
-        </button>
-        <button class="button button-answer" type="button" aria-controls="station-answer" :aria-expanded="showAnswer" @click="showAnswer = !showAnswer">
-          <component :is="showAnswer ? EyeOff : Eye" :size="19" aria-hidden="true" />
-          {{ showAnswer ? copy.hideAnswer : copy.showAnswer }}
-        </button>
-      </div>
+      <div class="game-controls">
+        <div class="reveal-controls">
+          <button class="button" type="button" aria-controls="station-lines" :aria-expanded="showLines" @click="showLines = !showLines">
+            <Route :size="19" aria-hidden="true" />
+            {{ showLines ? copy.hideLines : copy.showLines }}
+          </button>
+          <button class="button button-answer" type="button" aria-controls="station-answer" :aria-expanded="showAnswer" @click="showAnswer = !showAnswer">
+            <component :is="showAnswer ? EyeOff : Eye" :size="19" aria-hidden="true" />
+            {{ showAnswer ? copy.hideAnswer : copy.showAnswer }}
+          </button>
+        </div>
 
-      <div id="station-lines" v-show="showLines" class="station-lines" aria-live="polite">
-        <ul v-if="showLines">
-          <li v-for="id in station.routes" :key="id">
-            <LineLabel :line="lines[id]" :copy="copy" :language="language" />
-          </li>
-        </ul>
-      </div>
+        <div
+          id="station-lines"
+          v-show="showLines"
+          class="station-lines"
+          role="region"
+          :aria-label="copy.chooseLines"
+          aria-live="polite"
+          tabindex="0"
+        >
+          <ul v-if="showLines">
+            <li v-for="id in station.routes" :key="id">
+              <LineLabel :line="lines[id]" :copy="copy" :language="language" />
+            </li>
+          </ul>
+        </div>
 
-      <div class="card-navigation">
-        <button class="button previous" type="button" :disabled="position === 0" @click="previous">
-          <ArrowLeft :size="19" aria-hidden="true" />
-          {{ copy.previous }}
-        </button>
-        <span class="line-count"><i aria-hidden="true"></i>{{ copy.lineCount(enabled.length) }}</span>
-        <button class="button button-primary next" type="button" @click="next">
-          {{ copy.next }}
-          <ArrowRight :size="19" aria-hidden="true" />
-        </button>
+        <div class="card-navigation">
+          <button class="button previous" type="button" :disabled="position === 0" @click="previous">
+            <ArrowLeft :size="19" aria-hidden="true" />
+            {{ copy.previous }}
+          </button>
+          <span class="line-count"><i aria-hidden="true"></i>{{ copy.lineCount(enabled.length) }}</span>
+          <button class="button button-primary next" type="button" @click="next">
+            {{ copy.next }}
+            <ArrowRight :size="19" aria-hidden="true" />
+          </button>
+        </div>
       </div>
     </div>
 
