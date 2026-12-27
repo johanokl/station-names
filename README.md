@@ -1,14 +1,17 @@
 # Station Names
 
 A touch-friendly flashcard game with 398 Japanese railway stations across 22
-lines. The interface is available in English, Swedish, standard Japanese, and
-kana-only Japanese.
-
+lines. 
 Guess from the first and last kana, ask for a train-line clue, or reveal the
 answer.
 
+The interface is available in English, Swedish, standard Japanese, and kana-only
+Japanese. The game starts in Japanese on a first visit. Pick a language on the
+opening screen or in the game header.
+
 The opening screen cycles through illustrated trains from all 22 lines. Choose
-**Start** to play.
+**スタート** (**Start**) to play. The home button in the game header returns to
+the opening screen.
 
 ## Play it
 

@@ -1,6 +1,7 @@
 <script setup>
-import { ArrowLeft, ArrowRight, ChevronDown, Eye, EyeOff, Languages, MapPin, Route, Settings, TrainFront } from '@lucide/vue'
+import { ArrowLeft, ArrowRight, Eye, EyeOff, House, MapPin, Route, Settings } from '@lucide/vue'
 import { computed, nextTick, ref, shallowReactive, watch } from 'vue'
+import LanguageSelect from './LanguageSelect.vue'
 import LineLabel from './LineLabel.vue'
 import SettingsDialog from './SettingsDialog.vue'
 import SplashScreen from './SplashScreen.vue'
@@ -18,7 +19,7 @@ try {
   saved = null
 }
 
-const language = ref(Object.hasOwn(languages, saved?.language) ? saved.language : 'en')
+const language = ref(Object.hasOwn(languages, saved?.language) ? saved.language : 'ja')
 const savedLines = Array.isArray(saved?.lines) ? saved.lines : gameLines
 // Expand the old all-lines selection while keeping saved custom selections.
 const hasRemovedLines = savedLines.some((id) => !gameLines.includes(id))
@@ -42,6 +43,7 @@ const eligible = computed(() => playableStations(enabled.value, disabled.value))
 
 const settings = ref(null)
 const gameTitle = ref(null)
+const splashScreen = ref(null)
 const history = shallowReactive([])
 const position = ref(0)
 const showAnswer = ref(false)
@@ -119,6 +121,12 @@ async function startGame() {
   gameTitle.value?.focus()
 }
 
+async function returnToSplash() {
+  showSplash.value = true
+  await nextTick()
+  splashScreen.value?.focusHeading()
+}
+
 function applySettings(selectedLines, disabledStations, showAtStartup) {
   splashEnabled.value = showAtStartup
   const sameLines = selectedLines.join() === enabled.value.join()
@@ -136,6 +144,8 @@ resetGame()
 <template>
   <SplashScreen
     v-if="showSplash"
+    ref="splashScreen"
+    v-model:language="language"
     :copy="copy"
     :hide-splash="!splashEnabled"
     @start="startGame"
@@ -144,17 +154,19 @@ resetGame()
   <header v-else class="header">
     <div class="header-inner">
       <div class="brand">
-        <span class="brand-mark"><TrainFront :size="23" aria-hidden="true" /></span>
+        <button
+          class="brand-mark"
+          type="button"
+          :aria-label="copy.returnToSplash"
+          :title="copy.returnToSplash"
+          @click="returnToSplash"
+        >
+          <House :size="21" aria-hidden="true" />
+        </button>
         <span>{{ copy.brand }}</span>
       </div>
       <div class="header-controls">
-        <label class="language-control">
-          <Languages :size="17" aria-hidden="true" />
-          <select v-model="language" :aria-label="copy.language">
-            <option v-for="(label, id) in languages" :key="id" :value="id" :lang="id">{{ label }}</option>
-          </select>
-          <ChevronDown :size="13" aria-hidden="true" />
-        </label>
+        <LanguageSelect v-model="language" :label="copy.language" />
         <button class="button settings-button" type="button" :aria-label="copy.settings" @click="settings.open()">
           <Settings :size="18" aria-hidden="true" />
           <span>{{ copy.settings }}</span>

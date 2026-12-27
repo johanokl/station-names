@@ -7,6 +7,7 @@ export const strings = {
   en: {
     brand: 'Station Names',
     start: 'Start',
+    returnToSplash: 'Back to splash screen',
     hideSplash: 'Hide splash screen',
     display: 'Display',
     showSplash: 'Show splash screen',
@@ -50,6 +51,7 @@ export const strings = {
   sv: {
     brand: 'Stationsnamn',
     start: 'Starta',
+    returnToSplash: 'Tillbaka till startskärmen',
     hideSplash: 'Dölj startskärmen',
     display: 'Visning',
     showSplash: 'Visa startskärmen',
@@ -93,6 +95,7 @@ export const strings = {
   ja: {
     brand: '駅名当て',
     start: 'スタート',
+    returnToSplash: '起動画面に戻る',
     hideSplash: '起動画面を隠す',
     display: '表示',
     showSplash: '起動画面を表示する',
@@ -136,6 +139,7 @@ export const strings = {
   [kanaJapanese]: {
     brand: 'えきめいあて',
     start: 'スタート',
+    returnToSplash: 'きどうがめんに もどる',
     hideSplash: 'きどうがめんを かくす',
     display: 'ひょうじ',
     showSplash: 'きどうがめんを ひょうじする',

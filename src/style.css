@@ -72,9 +72,11 @@ svg { flex: none; }
 .brand-mark {
   display: grid;
   place-items: center;
-  width: 39px;
-  height: 39px;
+  width: 44px;
+  height: 44px;
   flex: none;
+  padding: 0;
+  border: 0;
   color: white;
   background: var(--accent);
   border-radius: 11px;
@@ -282,6 +284,7 @@ h1 {
 .button-primary { color: white; background: var(--accent); border-color: var(--accent); }
 
 @media (hover: hover) {
+  .brand-mark:hover { background: #8b3025; }
   .button:not(:disabled):hover, .language-control:hover { background: #efece3; }
   .button-answer:not(:disabled):hover { background: #f2dacd; }
   .button-primary:not(:disabled):hover { background: #8b3025; }
@@ -475,10 +478,10 @@ body:has(dialog[open]) { overflow: hidden; }
   .header-inner { min-height: 62px; }
   .header-controls { gap: 7px; }
   .brand { gap: 7px; font-size: 1.02rem; }
-  .brand-mark { width: 33px; height: 33px; border-radius: 8px; }
+  .brand-mark { border-radius: 8px; }
   .brand-mark svg { width: 19px; height: 19px; }
   .header .settings-button { width: 44px; padding: 0; }
-  .settings-button span, .language-control > svg:first-child { display: none; }
+  .settings-button span, .header .language-control > svg:first-child { display: none; }
   .rail-map { display: none; }
   .card-center { min-height: clamp(145px, 23vh, 210px); }
   .reveal-controls .button, .card-navigation .button { padding-inline: 8px; font-size: .9rem; }
@@ -491,7 +494,7 @@ body:has(dialog[open]) { overflow: hidden; }
   .card-navigation .line-count { font-size: .76rem; }
 
   :lang(ja-Hrkt) .brand { white-space: nowrap; }
-  :lang(ja-Hrkt) .language-control select { width: 57px; }
+  .header:lang(ja-Hrkt) .language-control select { width: 57px; }
   :lang(ja-Hrkt) .reveal-controls .button {
     gap: 5px;
     padding-inline: 5px;

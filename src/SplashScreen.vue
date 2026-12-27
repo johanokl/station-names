@@ -2,6 +2,7 @@
 import { ArrowRight, Pause, Play } from '@lucide/vue'
 import { computed, ref, watchPostEffect } from 'vue'
 import landscape from './assets/splash-landscape.webp'
+import LanguageSelect from './LanguageSelect.vue'
 import { gameLines, lines } from './stations.js'
 import { drawTrain, trainModels } from './splash-trains.js'
 
@@ -10,7 +11,9 @@ defineProps({
   hideSplash: { type: Boolean, required: true },
 })
 const emit = defineEmits(['start', 'update:hideSplash'])
+const language = defineModel('language', { type: String, required: true })
 
+const heading = ref(null)
 const canvas = ref(null)
 const pass = ref(0)
 const paused = ref(false)
@@ -36,17 +39,20 @@ function nextTrain() {
 watchPostEffect(() => {
   if (canvas.value) drawTrain(canvas.value, line.value, train.value)
 })
+
+defineExpose({ focusHeading: () => heading.value?.focus() })
 </script>
 
 <template>
   <main class="splash">
     <div class="splash-intro">
       <div class="splash-heading">
-        <h1 lang="ja">駅名</h1>
+        <h1 ref="heading" lang="ja" tabindex="-1">駅名</h1>
         <p class="splash-subtitle" lang="en">Station names</p>
         <p class="splash-byline" lang="en">by Johan Lindqvist</p>
       </div>
       <div class="splash-actions">
+        <LanguageSelect v-model="language" :label="copy.language" />
         <button class="button button-primary splash-start" type="button" @click="emit('start')">
           {{ copy.start }}
           <ArrowRight :size="19" aria-hidden="true" />
@@ -141,6 +147,8 @@ watchPostEffect(() => {
   min-width: min(100%, 205px);
   gap: 4px;
 }
+
+.splash-actions .language-control { margin-bottom: 4px; }
 
 .splash-start {
   min-height: 54px;
