@@ -4,7 +4,7 @@ import { computed, ref, watchPostEffect } from 'vue'
 import landscape from './assets/splash-landscape.webp'
 import LanguageSelect from './LanguageSelect.vue'
 import { gameLines, lines } from './stations.js'
-import { drawTrain, trainModels } from './splash-trains.js'
+import { drawTrain, trainLayout, trainModels } from './splash-trains.js'
 
 defineProps({
   copy: { type: Object, required: true },
@@ -14,7 +14,7 @@ const emit = defineEmits(['start', 'update:hideSplash'])
 const language = defineModel('language', { type: String, required: true })
 
 const heading = ref(null)
-const canvas = ref(null)
+const trainStrip = ref(null)
 const pass = ref(0)
 const paused = ref(false)
 let remainingLines = []
@@ -30,14 +30,36 @@ function drawLine(previous) {
 const lineId = ref(drawLine())
 const line = computed(() => lines[lineId.value])
 const train = computed(() => trainModels[line.value.id])
+const layout = computed(() => trainLayout(train.value))
 
 function nextTrain() {
   lineId.value = drawLine(lineId.value)
   pass.value++
 }
 
-watchPostEffect(() => {
-  if (canvas.value) drawTrain(canvas.value, line.value, train.value)
+watchPostEffect((onCleanup) => {
+  const strip = trainStrip.value
+  if (!strip) return
+  const formation = layout.value
+  const reverse = pass.value % 2 === 1
+  let previousHeight
+  let previousRatio
+  function paint() {
+    const { height } = strip.getBoundingClientRect()
+    const ratio = window.devicePixelRatio
+    if (!height || (height === previousHeight && ratio === previousRatio)) return
+    drawTrain(strip, formation, reverse, height, ratio)
+    previousHeight = height
+    previousRatio = ratio
+  }
+  paint()
+  const observer = new ResizeObserver(paint)
+  observer.observe(strip, { box: 'device-pixel-content-box' })
+  window.addEventListener('resize', paint)
+  onCleanup(() => {
+    observer.disconnect()
+    window.removeEventListener('resize', paint)
+  })
 })
 
 defineExpose({ focusHeading: () => heading.value?.focus() })
@@ -78,7 +100,13 @@ defineExpose({ focusHeading: () => heading.value?.focus() })
         aria-hidden="true"
         @animationend.self="nextTrain"
       >
-        <canvas ref="canvas"></canvas>
+        <div ref="trainStrip" class="train-cars" :style="{ aspectRatio: layout.width + ' / ' + layout.height }">
+          <canvas
+            v-for="car in layout.cars"
+            :key="car.x"
+            :style="{ left: car.x / layout.width * 100 + '%', width: car.width / layout.width * 100 + '%' }"
+          ></canvas>
+        </div>
       </div>
       <div class="splash-scene-controls">
         <div class="splash-line">
@@ -177,7 +205,12 @@ defineExpose({ focusHeading: () => heading.value?.focus() })
 }
 
 .splash-scene {
+  /* The 3:2 artwork covers the scene. Its rail sits 71.5% down the image. */
+  --rail-level: 71.5%;
+  --landscape-height: max(100cqh, 100cqw * 2 / 3);
+  --train-height: calc(var(--landscape-height) * .38);
   position: relative;
+  container-type: size;
   overflow: hidden;
   isolation: isolate;
   background: #afbd82;
@@ -190,26 +223,33 @@ defineExpose({ focusHeading: () => heading.value?.focus() })
   width: 100%;
   height: 100%;
   object-fit: cover;
-  /* Keep the rail in the illustration aligned with the wheels as it crops. */
-  object-position: 50% 72%;
+  /* Anchoring the crop at the rail keeps it at the same scene percentage. */
+  object-position: 50% var(--rail-level);
 }
 
 .splash-train {
   position: absolute;
-  bottom: 28%;
+  /* The wheels end at row 94 of the 96-unit train drawing. */
+  bottom: calc(100% - var(--rail-level) - var(--train-height) / 48);
   left: 0;
   animation: train-east calc(4s + var(--cars) * .9s) linear both;
 }
 
-.splash-train canvas {
-  display: block;
-  width: auto;
-  height: clamp(76px, 12vw, 166px);
+.train-cars {
+  position: relative;
+  height: var(--train-height);
 }
+
+.train-cars canvas {
+  position: absolute;
+  top: 0;
+  height: 100%;
+}
+
+.reverse-pass .train-cars { transform: scaleX(-1); }
 
 .splash-train.first-pass { animation-delay: -.75s; }
 .splash-train.reverse-pass { animation-name: train-west; }
-.reverse-pass canvas { transform: scaleX(-1); }
 .splash-train.train-paused { animation-play-state: paused; }
 
 @keyframes train-east {

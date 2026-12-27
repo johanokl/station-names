@@ -1,33 +1,122 @@
-const jrWest323 = { model: '323', cars: 8, accent: '#cd6d37', trim: '#efae55', doorColor: '#d58c63', doors: 3 }
+// Cab dimensions are measured from the outer end in the same units as the car body.
+const commuterCab = { rake: 8, width: 36, glass: [37, 30, 20], lights: [64, 8, 3] }
+const tokyuCab = { rake: 23, width: 42, frame: '#f0f0e9', glass: [34, 34, 26], lights: [53, 9, 2] }
+const westCab = { rake: 18, width: 41, frame: '#e5e5da', glass: [34, 32, 28], lights: [61, 10, 3] }
+const metroCab = { rake: 13, width: 39, glass: [35, 34, 23], lights: [65, 7, 6] }
 
-// One representative formation per route.
+const jrWest323 = {
+  model: '323', cars: 8, doors: 3, cab: westCab, stripes: [[60, 4, '#cc691f'], [65, 3, '#776457']],
+  doorEdge: '#edc65c', pantographs: { 2: [.25], 5: [.25], 8: [.25] }, spare: { 2: .76 },
+}
+
+// Representative formations. Roof equipment is keyed by car number in drawing order.
 export const trainModels = {
-  TY: { model: '5050', cars: 8, accent: '#b63351', trim: '#e891a0' },
-  MM: { model: 'Y500', cars: 8, accent: '#293f87', trim: '#e3b849', doorColor: '#aeb8cc' },
-  JY: { model: 'E235', cars: 11, accent: '#7fba39', trim: '#b2d362', doorColor: '#87b943' },
-  Z: { model: '18000', cars: 10, accent: '#785ba2', trim: '#b19acb', nose: 21 },
-  DT: { model: '2020', cars: 10, accent: '#307c61', trim: '#8cbd93', nose: 24 },
-  OM: { model: '6020', cars: 7, accent: '#d3742f', trim: '#ecad55', nose: 24 },
-  SG: { model: '300', accent: '#1c6754', trim: '#eccd8a', body: '#e6d7ae', doorColor: '#ddcea7', length: 150, cars: 2, doors: 2, belt: [58, 25] },
-  HS: { model: '5700', cars: 4, accent: '#236c9d', trim: '#6aacc3', doorColor: '#acccd6' },
+  TY: {
+    model: '5050', cars: 8, cab: { ...commuterCab, rake: 10, frame: '#b82f4d', lights: [53, 7, 3] },
+    stripes: [[32, 3, '#c33754'], [60, 6, '#bc3955'], [67, 3, '#e0879c']],
+    pantographs: { 3: [.23, .77], 7: [.23, .77] },
+  },
+  MM: {
+    model: 'Y500', cars: 8, cab: { ...commuterCab, rake: 12, frame: '#293a80', lights: [49, 7, 4] },
+    stripes: [[30, 7, '#303e79']], side: 'y500', mark: 'Y500',
+    pantographs: { 3: [.23, .77], 7: [.23, .77] },
+  },
+  JY: {
+    model: 'E235', cars: 11, cab: { rake: 4, width: 36, frame: '#8faa3d', glass: [30, 31, 34], lights: [35, 6, 2] },
+    doorColor: '#8fb742', doorSurround: '#8fb742',
+    pantographs: { 3: [.24], 6: [.24], 9: [.24] }, spare: { 6: .76 },
+  },
+  Z: {
+    model: '18000', cars: 10, cab: { ...metroCab, frame: '#8657ac', lights: [64, 6, 3] },
+    stripes: [[57, 7, '#7e519d'], [64, 4, '#aa81c4']], pantographs: { 2: [.24], 4: [.24], 7: [.75], 9: [.75] },
+  },
+  DT: {
+    model: '2020', cars: 10, cab: { ...tokyuCab, cheek: '#298553' },
+    stripes: [[30, 3, '#faf8eb'], [60, 6, '#308452']], pantographs: { 3: [.23, .77], 6: [.76], 9: [.23, .77] },
+  },
+  OM: {
+    model: '6020', cars: 7, cab: { ...tokyuCab, cheek: '#d77c30' },
+    stripes: [[30, 3, '#faf8eb'], [60, 6, '#d98036']], pantographs: { 3: [.23, .77], 6: [.23, .77] },
+    specialCar: { number: 3, body: '#cc5c2c', stripes: [[64, 3, '#e58c55']], mark: 'Q SEAT', markColor: '#fff3de' },
+  },
+  SG: {
+    model: '300', cars: 2, length: 131, doors: 2, doorWidth: 24, body: '#e8d5ad', doorColor: '#ede1c4',
+    cab: { rake: 16, width: 33, frame: '#236456', glass: [32, 28, 28], lights: [70, 6, 4] },
+    stripes: [[53, 30, '#236456']], articulated: true, pantographs: { 1: [.27], 2: [.73] },
+  },
+  HS: {
+    model: '5700', cars: 4, length: 211, doors: 3,
+    cab: { ...commuterCab, frame: '#20689d', glass: [34, 30, 25], lights: [32, 6, 3] },
+    stripes: [[33, 3, '#307cac'], [65, 7, '#307cac']], doorCircle: '#3a89b3',
+    pantographs: { 2: [.23], 3: [.23, .77] },
+  },
   P: jrWest323,
-  KK: { model: '2100', cars: 8, length: 200, accent: '#b4393b', trim: '#e2ba92', body: '#b4393b', doors: 2, nose: 19, belt: [36, 26, '#f0dcb0'] },
-  KKA: { model: '1000', cars: 8, length: 200, accent: '#c13742', trim: '#ecd2a6', doors: 3, nose: 13 },
-  AJC: { model: '225', cars: 8, accent: '#446f8f', trim: '#b98b54', body: '#d3d0c5', doors: 3, nose: 25 },
-  G: { model: '1000', cars: 6, length: 178, doors: 3, body: '#e9bb42', accent: '#c88725', trim: '#f1d580', nose: 12, belt: [62, 8] },
-  MG: { model: '3020', cars: 8, accent: '#35a0c3', trim: '#8fd3de', nose: 24 },
-  TM: { model: '7000', cars: 3, length: 200, doors: 3, accent: '#3b8962', trim: '#a0c368', nose: 17 },
-  JN: { model: 'E233-8000', cars: 6, accent: '#d8a625', trim: '#d67a39', nose: 15 },
-  F: { model: '17000', cars: 10, accent: '#795042', trim: '#c2a452', nose: 21 },
-  S: { model: '10-300', cars: 10, accent: '#84a847', trim: '#3f739b', nose: 14 },
-  A: { model: '5500', cars: 8, length: 200, doors: 3, body: '#e6e2d9', accent: '#b44552', trim: '#df9a9f', nose: 23 },
-  SI: { model: '40000', cars: 10, accent: '#489bc3', trim: '#83b96a', nose: 26 },
+  KK: {
+    model: '2100', cars: 8, length: 200, doors: 2, doorCenters: [.24, .76], body: '#b7353b', windowMullions: true,
+    cab: { rake: 17, width: 42, frame: '#b7353b', glass: [35, 36, 22], lights: [34, 7, 3], mark: '2100' },
+    stripes: [[38, 24, '#eee0c3']], pantographs: { 3: [.23, .77], 7: [.23, .77] },
+  },
+  KKA: {
+    model: '1000', cars: 8, length: 200, doors: 3, body: '#bb3741',
+    cab: { rake: 13, width: 37, frame: '#bb3741', glass: [36, 31, 21], lights: [34, 7, 3] },
+    stripes: [[40, 20, '#f1e6cb']], pantographs: { 2: [.23, .77], 7: [.23, .77] },
+  },
+  AJC: {
+    model: '225', cars: 8, doors: 3, cab: { ...westCab, cheek: '#3f6277' }, windowMullions: true,
+    stripes: [[59, 4, '#617880'], [63, 4, '#a79174'], [67, 2, '#e2d1ab']],
+    pantographs: { 2: [.76], 5: [.76], 8: [.25] }, spare: { 2: .23 },
+  },
+  G: {
+    model: '1000', cars: 6, length: 178, doors: 3, body: '#efc64e', roofColor: '#67696a',
+    cab: { rake: 10, width: 35, frame: '#efc64e', glass: [38, 30, 22], lights: [32, 6, 5], mask: '#354046' },
+    stripes: [[32, 3, '#c38a32']], collection: 'third rail',
+  },
+  MG: {
+    model: '3020', cars: 8, cab: { ...tokyuCab, cheek: '#2996b8' },
+    stripes: [[30, 3, '#faf8ee'], [60, 6, '#399ab8']], pantographs: { 3: [.23, .77], 7: [.23, .77] },
+  },
+  TM: {
+    model: '7000', cars: 3, length: 200, doors: 3,
+    cab: { rake: 18, width: 38, frame: '#30634f', glass: [33, 31, 26], lights: [64, 6, 4] },
+    stripes: [[34, 4, '#489368']], side: 'leaves', pantographs: { 2: [.22, .78] },
+  },
+  JN: {
+    model: 'E233-8000', cars: 6, cab: { ...commuterCab, rake: 11, frame: '#e7bc37', glass: [33, 29, 27] },
+    stripes: [[32, 3, '#e2b639'], [60, 5, '#e3b537'], [65, 3, '#d37839'], [68, 2, '#784f3b']],
+    mark: 'NAMBU LINE', pantographs: { 2: [.24], 4: [.74] },
+  },
+  F: {
+    model: '17000', cars: 10, cab: { ...metroCab, rake: 19, frame: '#a88751', lights: [64, 7, 7] },
+    stripes: [[58, 7, '#9c7847'], [65, 3, '#e0b74b']], pantographs: { 2: [.24], 4: [.24], 7: [.75], 9: [.75] },
+  },
+  S: {
+    model: '10-300', cars: 10, cab: { ...commuterCab, rake: 6, frame: '#8aa74c', glass: [34, 30, 24], lights: [57, 8, 3] },
+    stripes: [[34, 4, '#7299b0'], [60, 9, '#8ca747'], [70, 3, '#425982']],
+    pantographs: { 2: [.24], 4: [.24, .76], 8: [.24] },
+  },
+  A: {
+    model: '5500', cars: 8, length: 200, doors: 3, body: '#ece8df',
+    cab: { rake: 20, width: 43, frame: '#efebe1', mask: '#263137', glass: [32, 34, 28], lights: [59, 9, 2], cheek: '#b73040' },
+    stripes: [[30, 3, '#ad3340'], [61, 4, '#b94753'], [69, 9, '#536066']], side: 'kabuki',
+    pantographs: { 3: [.23, .77], 6: [.23, .77] },
+  },
+  SI: {
+    model: '40000', cars: 10,
+    cab: { rake: 25, width: 43, frame: '#eeede6', glass: [33, 36, 27], lights: [53, 8, 3], cheek: '#459dbe' },
+    side: 'seibu', pantographs: { 2: [.24], 5: [.24], 8: [.24] },
+  },
   JRO: jrWest323,
-  SS: { model: '2000', cars: 8, body: '#edc645', accent: '#d2a63c', trim: '#f3d77b', doorColor: '#ecc855', nose: 11, belt: [74, 4, '#8e8b80'] },
+  SS: {
+    model: '2000', cars: 8, body: '#ecc143', doorColor: '#d5d3c7', windowMullions: true, roofColor: '#777777',
+    cab: { rake: 4, width: 35, frame: '#e4b93e', glass: [38, 28, 21], lights: [64, 6, 5] },
+    stripes: [[75, 3, '#9e9887']], pantographs: { 2: [.24], 4: [.24], 6: [.24] }, pantographType: 'diamond',
+  },
 }
 
 const height = 96
 const gap = 5
+const steel = '#d8ddda'
+const glass = '#253a43'
 
 function rounded(ctx, color, x, y, w, h, radius) {
   ctx.fillStyle = color
@@ -36,123 +125,246 @@ function rounded(ctx, color, x, y, w, h, radius) {
   ctx.fill()
 }
 
-function windowPane(ctx, x, y, width, height) {
-  rounded(ctx, '#273e45', x, y, width, height, 2)
-  rounded(ctx, '#50777b', x + 2, y + 2, width - 4, height * .37, 1)
-}
-
-function drawRoof(ctx, length, pantograph) {
-  rounded(ctx, '#69777a', length * .40, 22, length * .21, 8, 3)
-  rounded(ctx, '#8b9794', length * .41, 22, length * .19, 2, 1)
-  if (!pantograph) return
-  ctx.strokeStyle = '#33484a'
-  ctx.lineWidth = 2
+function polygon(ctx, color, points) {
+  ctx.fillStyle = color
   ctx.beginPath()
-  ctx.moveTo(length * .55, 22)
-  ctx.lineTo(length * .44, 7)
-  ctx.lineTo(length * .56, 7)
-  ctx.lineTo(length * .46, 22)
+  ctx.moveTo(...points[0])
+  for (const point of points.slice(1)) ctx.lineTo(...point)
+  ctx.closePath()
+  ctx.fill()
+}
+
+function windowPane(ctx, x, y, width, height, mullions = false) {
+  rounded(ctx, glass, x, y, width, height, 1.8)
+  polygon(ctx, '#55737c', [[x + 1, y + 2], [x + width - 1, y + 2], [x + width - 3, y + height * .45], [x + 1, y + height * .57]])
+  if (mullions && width > 26) {
+    ctx.fillStyle = '#99a1a0'
+    ctx.fillRect(x + width / 2, y + 1, 1.1, height - 2)
+  }
+}
+
+function drawMark(ctx, label, x, y, size, color, mirrored) {
+  ctx.save()
+  ctx.translate(x, y)
+  if (mirrored) ctx.scale(-1, 1)
+  ctx.textAlign = mirrored ? 'right' : 'left'
+  ctx.font = `bold ${size}px sans-serif`
+  ctx.fillStyle = color
+  ctx.fillText(label, 0, 0)
+  ctx.restore()
+}
+
+function drawPantograph(ctx, x, type, folded = false) {
+  rounded(ctx, '#4c575b', x - 13, 24, 26, 4, 1)
+  ctx.strokeStyle = '#3b474b'
+  ctx.lineWidth = 1.75
+  ctx.lineJoin = 'round'
+  ctx.beginPath()
+  ctx.moveTo(x - 9, 24)
+  if (type === 'diamond') {
+    ctx.lineTo(x - 16, 15)
+    ctx.lineTo(x, 5)
+    ctx.lineTo(x + 16, 15)
+    ctx.lineTo(x + 9, 24)
+  } else {
+    ctx.lineTo(x + 7, folded ? 19 : 16)
+    ctx.lineTo(x - 4, folded ? 16 : 5)
+  }
   ctx.stroke()
+  const contact = type === 'diamond' ? x : x - 4
+  rounded(ctx, '#323b40', contact - 8, folded ? 15 : 4, 16, 2.2, 1)
 }
 
-function drawCab(ctx, length, accent, nose, leading) {
-  const edge = length - 3
-  ctx.fillStyle = accent
-  ctx.fillRect(edge - 21, 29, 23, 53)
-  windowPane(ctx, edge - nose - 12, 39, 29, 15)
-  rounded(ctx, '#182f36', edge - 18, 57, 13, 4, 1)
-  rounded(ctx, leading ? '#ffe3a3' : '#d86860', edge - 7, 73, 7, 4, 1)
+function drawRoof(ctx, train, number) {
+  const { length, roofColor = '#828b8c', pantographs, pantographType, spare } = train
+  rounded(ctx, roofColor, length * .08, 25, length * .84, 8, 4)
+  rounded(ctx, '#929c9d', length * .31, 20, length * .38, 9, 3)
+  rounded(ctx, '#b3baba', length * .32, 20, length * .36, 2, 1)
+  for (const x of pantographs?.[number] ?? []) drawPantograph(ctx, length * x, pantographType)
+  if (spare?.[number]) drawPantograph(ctx, length * spare[number], pantographType, true)
 }
 
-function drawCar(ctx, train, index) {
-  const {
-    length, cars, body, accent, trim, doorColor, doors, nose, belt,
-  } = train
+function drawBogie(ctx, center, thirdRail = false) {
+  rounded(ctx, '#444e53', center - 16, 82, 32, 5, 2)
+  for (const x of [center - 10, center + 10]) {
+    rounded(ctx, '#293337', x - 6, 82, 12, 12, 6)
+    rounded(ctx, '#6d7775', x - 2.6, 85.5, 5.2, 5, 2.5)
+  }
+  if (thirdRail) rounded(ctx, '#8d7250', center - 6, 89, 12, 3, 1)
+}
+
+function drawChassis(ctx, train, first, last) {
+  const { length, collection } = train
+  rounded(ctx, '#41494b', 9, 77, length - 18, 10, 2)
+  rounded(ctx, '#657071', length * .37, 82, length * .25, 5, 1)
+  if (!train.articulated || first) drawBogie(ctx, length * .21, collection === 'third rail')
+  if (!train.articulated || last) drawBogie(ctx, length * .79, collection === 'third rail')
+}
+
+function drawSidePaint(ctx, train) {
+  const { length, stripes = [], side } = train
+  for (const [y, h, color] of stripes) {
+    ctx.fillStyle = color
+    ctx.fillRect(0, y, length, h)
+  }
+
+  if (side === 'y500') {
+    ctx.fillStyle = '#445389'
+    ctx.beginPath()
+    ctx.moveTo(0, 65)
+    ctx.bezierCurveTo(length * .32, 85, length * .66, 58, length, 49)
+    ctx.lineTo(length, 64)
+    ctx.bezierCurveTo(length * .56, 70, length * .44, 90, 0, 78)
+    ctx.fill()
+    polygon(ctx, '#e5bb55', [[0, 75], [length * .33, 80], [length * .15, 82], [0, 81]])
+  } else if (side === 'leaves') {
+    polygon(ctx, '#3b845e', [[0, 74], [length * .19, 62], [length * .57, 64], [length * .35, 77]])
+    polygon(ctx, '#9ebc61', [[length * .48, 75], [length * .75, 62], [length, 61], [length, 74]])
+  } else if (side === 'kabuki') {
+    polygon(ctx, '#b03848', [[0, 71], [length, 71], [length, 74], [0, 79]])
+  } else if (side === 'seibu') {
+    const band = ctx.createLinearGradient(0, 0, length, 0)
+    band.addColorStop(0, '#4d9fc4')
+    band.addColorStop(.65, '#73b9b6')
+    band.addColorStop(1, '#98bd68')
+    ctx.fillStyle = band
+    ctx.fillRect(0, 60, length, 9)
+  }
+}
+
+function drawCab(ctx, train, leading, mirrored) {
+  const { cab, body } = train
+  const [glassY, glassWidth, glassHeight] = cab.glass
+  const [lightY, lightWidth, lightHeight] = cab.lights
+
+  // The narrow front plane wraps around the cab side in this side-on view.
+  polygon(ctx, cab.frame ?? body, [[0, 27], [cab.rake + 7, 27], [cab.width - 6, 42], [cab.width - 11, 76], [0, 85]])
+  if (cab.cheek) {
+    polygon(ctx, cab.cheek, [[0, 56], [cab.width - 10, 69], [cab.width - 14, 76], [0, 75]])
+  }
+  rounded(ctx, cab.mask ?? '#283238', 0, glassY - 3, glassWidth + 3, glassHeight + 6, 4)
+  windowPane(ctx, 2, glassY, glassWidth - 2, glassHeight)
+  ctx.fillStyle = '#819095'
+  ctx.fillRect(glassWidth * .35, glassY + 1, 1.4, glassHeight - 2)
+  rounded(ctx, '#252e34', Math.max(cab.rake * .57, 4), Math.max(29, glassY - 5), 13, 3.5, 1)
+  rounded(ctx, '#d6b674', Math.max(cab.rake * .57, 4) + 2, Math.max(30, glassY - 4), 8, 1.1, .5)
+  const lampX = lightY < 38 ? cab.rake * .68 + 3 : 4
+  const lampY = leading ? lightY : Math.max(62, lightY)
+  rounded(ctx, '#394145', lampX - 1, lampY - 1, lightWidth + 2, lightHeight + 2, 2)
+  rounded(ctx, leading ? '#fff0b3' : '#ca625b', lampX, lampY, lightWidth, lightHeight, lightHeight / 2)
+  polygon(ctx, '#596369', [[1, 77], [25, 77], [19, 83], [2, 84]])
+  if (cab.mark) drawMark(ctx, cab.mark, 7, 72, 7, '#f6e8d6', mirrored)
+}
+
+function drawPassengerSide(ctx, train, first, last) {
+  const { length, doors, doorWidth = 19, doorSurround, doorColor, doorCircle, doorEdge, windowMullions, cab } = train
+  const left = first ? cab.width + 4 : 7
+  const right = length - (last ? cab.width + 4 : 7)
+  const centers = train.doorCenters ?? Array.from({ length: doors }, (_, index) => (index + .5) / doors)
+  let previousEdge = left
+
+  for (const center of centers) {
+    const x = left + center * (right - left) - doorWidth / 2
+    const windowWidth = x - previousEdge - 6
+    if (windowWidth > 6) windowPane(ctx, previousEdge + 3, 40, windowWidth, 17, windowMullions)
+    if (doorSurround) rounded(ctx, doorSurround, x - 3, 33, doorWidth + 6, 47, 2)
+    if (doorColor) rounded(ctx, doorColor, x, 35, doorWidth, 43, 2)
+    if (doorCircle) {
+      ctx.fillStyle = doorCircle
+      ctx.beginPath()
+      ctx.arc(x + doorWidth / 2, 58, doorWidth * .63, 0, Math.PI * 2)
+      ctx.fill()
+    }
+    ctx.strokeStyle = '#39484f99'
+    ctx.lineWidth = .9
+    ctx.strokeRect(x, 35, doorWidth, 43)
+    const leaf = doorWidth / 2
+    windowPane(ctx, x + 2, 39, leaf - 3.5, 19)
+    windowPane(ctx, x + leaf + 1.5, 39, leaf - 3.5, 19)
+    ctx.fillStyle = doorEdge ?? '#3e4e536e'
+    ctx.fillRect(x + leaf - .6, 35, doorEdge ? 1.3 : .8, 43)
+    previousEdge = x + doorWidth
+  }
+  const windowWidth = right - previousEdge - 6
+  if (windowWidth > 6) windowPane(ctx, previousEdge + 3, 40, windowWidth, 17, windowMullions)
+}
+
+function drawCar(ctx, train, index, reverse) {
+  const { length, cars, body, cab } = train
   const first = index === 0
   const last = index === cars - 1
-  const leftInset = first ? nose : 7
-  const rightInset = last ? nose : 7
-  const [beltTop, beltHeight, beltColor = accent] = belt
+  const leftRake = first ? cab.rake : 5
+  const rightRake = last ? cab.rake : 5
+  drawChassis(ctx, train, first, last)
+  drawRoof(ctx, train, index + 1)
 
-  rounded(ctx, '#314346', 10, 77, length - 20, 11, 3)
-  for (const x of [length * .18, length * .28, length * .72, length * .82]) {
-    rounded(ctx, '#24383b', x - 6, 82, 12, 12, 6)
-    rounded(ctx, '#87918c', x - 2.5, 85.5, 5, 5, 2.5)
-  }
-  drawRoof(ctx, length, index === 1)
   ctx.save()
   ctx.beginPath()
-  ctx.moveTo(2, 79)
-  ctx.lineTo(2, 45)
-  ctx.quadraticCurveTo(4, 28, leftInset, 28)
-  ctx.lineTo(length - rightInset, 28)
-  ctx.quadraticCurveTo(length - 4, 29, length - 2, 43)
-  ctx.lineTo(length - 2, 78)
-  ctx.quadraticCurveTo(length - 2, 83, length - 9, 83)
-  ctx.lineTo(9, 83)
-  ctx.quadraticCurveTo(2, 83, 2, 79)
+  ctx.moveTo(2, 77)
+  ctx.lineTo(2, 48)
+  ctx.quadraticCurveTo(leftRake * .37, 30, leftRake + 3, 28)
+  ctx.lineTo(length - rightRake - 3, 28)
+  ctx.quadraticCurveTo(length - rightRake * .37, 30, length - 2, 48)
+  ctx.lineTo(length - 2, 77)
+  ctx.quadraticCurveTo(length - 3, 83, length - 10, 83)
+  ctx.lineTo(10, 83)
+  ctx.quadraticCurveTo(3, 83, 2, 77)
   ctx.closePath()
   ctx.clip()
-  ctx.fillStyle = body
-  ctx.fillRect(0, 28, length, 55)
-  ctx.fillStyle = '#293c4228'
-  ctx.fillRect(0, 75, length, 8)
-  ctx.fillStyle = '#ffffff75'
-  ctx.fillRect(0, 30, length, 3)
-  ctx.fillStyle = beltColor
-  ctx.fillRect(0, beltTop, length, beltHeight)
-  ctx.fillStyle = trim
-  ctx.fillRect(0, beltTop + beltHeight, length, 3)
 
-  const left = first ? nose + 15 : 8
-  const right = length - (last ? nose + 15 : 8)
-  const bay = (right - left) / doors
-  const doorWidth = 19
-  for (let door = 0; door < doors; door++) {
-    const x = left + door * bay
-    const doorX = x + (bay - doorWidth) * .28
-    const glassX = doorX + doorWidth + 4
-    windowPane(ctx, glassX, 40, x + bay - glassX - 2, 17)
-    if (doorColor) rounded(ctx, doorColor, doorX, 36, doorWidth, 42, 2)
-    ctx.strokeStyle = '#38474888'
-    ctx.lineWidth = 1
-    ctx.strokeRect(doorX, 36, doorWidth, 42)
-    windowPane(ctx, doorX + 2, 40, 6, 14)
-    windowPane(ctx, doorX + 11, 40, 6, 14)
-    ctx.fillStyle = '#34484a77'
-    ctx.fillRect(doorX + 9, 37, 1, 40)
-  }
-  if (last) drawCab(ctx, length, accent, nose, true)
-  if (first) {
+  ctx.fillStyle = body
+  ctx.fillRect(0, 28, length, 56)
+  ctx.fillStyle = '#ffffff64'
+  ctx.fillRect(0, 29, length, 2.5)
+  drawSidePaint(ctx, train)
+  ctx.fillStyle = '#313e4a27'
+  ctx.fillRect(0, 78, length, 5)
+  drawPassengerSide(ctx, train, first, last)
+  if (train.mark) drawMark(ctx, train.mark, length * .43, 76, 5.5, train.markColor ?? '#384b53', reverse)
+
+  if (first) drawCab(ctx, train, false, reverse)
+  if (last) {
     ctx.translate(length, 0)
     ctx.scale(-1, 1)
-    drawCab(ctx, length, accent, nose, false)
+    drawCab(ctx, train, true, !reverse)
   }
   ctx.restore()
 }
 
-export function drawTrain(canvas, line, appearance = {}) {
-  const train = {
-    length: 222,
-    cars: 4,
-    doors: 4,
-    nose: 14,
-    body: '#d7dcda',
-    accent: line.color,
-    trim: '#e1e6de',
-    belt: [62, 9],
-    ...appearance,
+export function trainLayout(appearance) {
+  const train = { length: 222, doors: 4, body: steel, ...appearance }
+  const step = train.length + gap
+  return {
+    train,
+    height,
+    width: step * train.cars - gap,
+    cars: Array.from({ length: train.cars }, (_, index) => ({
+      x: step * index,
+      // Leave room to paint the coupling and, on the tram, the shared bogie.
+      width: index === train.cars - 1 ? train.length : step + (train.articulated ? 14 : 2),
+    })),
   }
-  const width = train.cars * (train.length + gap) - gap
-  const scale = Math.min(2, 4096 / width)
-  canvas.width = Math.round(width * scale)
-  canvas.height = Math.round(height * scale)
-  const ctx = canvas.getContext('2d')
-  if (!ctx) return
-  ctx.scale(scale, scale)
-  for (let index = 0; index < train.cars; index++) {
-    if (index > 0) rounded(ctx, '#34494c', -gap - 2, 55, gap + 4, 17, 2)
-    drawCar(ctx, train, index)
-    ctx.translate(train.length + gap, 0)
+}
+
+export function drawTrain(strip, layout, reverse, displayHeight, devicePixelRatio) {
+  const { train, cars } = layout
+  const area = cars.reduce((total, car) => total + car.width * height, 0)
+  const widestCar = Math.max(...cars.map(car => car.width))
+  // Each car has its own texture. Limit the total backing store on giant screens.
+  const scale = Math.min(displayHeight * devicePixelRatio / height, 4096 / widestCar, Math.sqrt(32_000_000 / area))
+
+  for (const [index, canvas] of Array.from(strip.children).entries()) {
+    const car = cars[index]
+    canvas.width = Math.ceil(car.width * scale)
+    canvas.height = Math.ceil(height * scale)
+    const ctx = canvas.getContext('2d')
+    if (!ctx) continue
+    ctx.scale(canvas.width / car.width, canvas.height / height)
+    if (index < cars.length - 1) {
+      if (train.articulated) drawBogie(ctx, train.length + gap / 2)
+      rounded(ctx, '#465154', train.length - 2, train.articulated ? 37 : 46, gap + 4, train.articulated ? 42 : 29, 1)
+    }
+    const special = train.specialCar
+    drawCar(ctx, special?.number === index + 1 ? { ...train, ...special } : train, index, reverse)
   }
 }
