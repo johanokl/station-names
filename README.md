@@ -3,22 +3,26 @@
 [**Play Station Names in your browser**](https://johanokl.github.io/station-names/)
 
 Can you guess a Japanese railway station from the first and last characters of
-its name? Practice reading kana with **917 station cards across 65 train lines**
-in the Tokyo and Kansai regions.
+its name? Challenge yourself with  **917 stations across 65 train lines** in the
+Tokyo and Kansai regions.
 
 ## How to play
 
 1. Choose **スタート** (**Start**) on the opening screen.
 2. Look at the first and last kana. Each blank stands for one missing character.
-   For example, **し □ や** could be **しぶや** (渋谷, Shibuya).
-3. Make a guess. If you need a hint, choose **Show train lines**. Clues can
-   include connecting lines and nearby transfers, even outside your selection.
-4. Choose **Show answer** to check the spelling and see the name in rōmaji
-   (Latin letters). Use **Next** to continue or **Previous** to revisit a card.
+   When several stations share the same clue, an ellipsis takes the place of the
+   blanks and the card shows the possible lengths.
+3. Make a guess. For a hint, choose **Show train lines**. The list can include
+   nearby transfers and lines outside your selection. On smaller screens, long
+   lists use railway badges to fit all the lines on screen.
+4. Choose **Show answer** or **Show answers** to reveal the kana tiles, station
+   names, and rōmaji readings. All matches appear together, with numbers linking
+   each answer to its line hints. Use **Next** to continue or **Previous** to
+   revisit a card.
 
 You can play entirely in your head. The game shuffles the deck and shows each
-station once before reshuffling. Changing the selected lines or stations starts
-a new deck.
+card once before reshuffling. Changing the selected lines, stations, or grouping
+mode starts a new deck.
 
 ## Language and settings
 
@@ -32,6 +36,8 @@ choose **かな**. You can switch languages without losing your place.
 - **Settings → Stations** lets you exclude individual stations. Search by
   Japanese name, kana, or rōmaji, or filter by line. An exclusion applies to
   every line that serves that station.
+- **Settings → Display → Group matching stations** is enabled by default.
+  Turn it off to practice one station per card.
 - **Hide splash screen** skips the opening animation on future visits. To
   restore it, turn on **Show splash screen** under **Settings → Display**.
   The home button takes you back to the illustrated trains at any time.
@@ -48,9 +54,9 @@ the game, you can play offline. On Android, you can also use Chrome’s
 
 ## Train lines and station data
 
-The table lists playable cards per line. A station on several selected lines
+The table lists playable stations per line. A station on several selected lines
 appears just once in the deck. Names shorter than three kana are excluded so
-every card has at least one hidden character.
+every answer has at least one hidden character.
 
 | Railway and source | Lines and playable card counts |
 | --- | --- |

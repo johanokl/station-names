@@ -10,6 +10,7 @@ const props = defineProps({
   enabled: { type: Array, required: true },
   disabled: { type: Set, required: true },
   showSplash: { type: Boolean, required: true },
+  matchStations: { type: Boolean, required: true },
 })
 const emit = defineEmits(['apply'])
 const dialog = ref(null)
@@ -17,6 +18,7 @@ const section = ref('lines')
 const draftLines = ref([])
 const draftDisabled = ref(new Set())
 const draftSplash = ref(true)
+const draftMatches = ref(true)
 const query = ref('')
 const lineFilter = ref('')
 const stationList = ref(null)
@@ -54,6 +56,7 @@ function open(initialSection = 'lines') {
   draftLines.value = [...props.enabled]
   draftDisabled.value = new Set(props.disabled)
   draftSplash.value = props.showSplash
+  draftMatches.value = props.matchStations
   query.value = ''
   lineFilter.value = ''
   dialog.value.showModal()
@@ -65,7 +68,8 @@ function setStationEnabled(id, enabled) {
 }
 
 function apply() {
-  emit('apply', gameLines.filter((id) => draftLines.value.includes(id)), new Set(draftDisabled.value), draftSplash.value)
+  const selectedLines = gameLines.filter((id) => draftLines.value.includes(id))
+  emit('apply', selectedLines, new Set(draftDisabled.value), draftSplash.value, draftMatches.value)
 }
 
 defineExpose({ open })
@@ -168,6 +172,13 @@ defineExpose({ open })
 
     <section v-show="section === 'display'" id="display-settings" class="settings-panel" :aria-label="copy.display">
       <div class="settings-options">
+        <label class="line-option display-option">
+          <span>
+            <span class="line-name">{{ copy.matchStations }}</span>
+            <small>{{ copy.matchStationsHelp }}</small>
+          </span>
+          <input v-model="draftMatches" type="checkbox" />
+        </label>
         <label class="line-option display-option">
           <span>
             <span class="line-name">{{ copy.showSplash }}</span>
