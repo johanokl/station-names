@@ -22,6 +22,14 @@
   font-display: swap;
 }
 
+/* Render flag emoji even on systems without regional flag glyphs. */
+@font-face {
+  font-family: 'Language Flags';
+  src: url('./assets/language-flags.woff2') format('woff2');
+  unicode-range: U+1F1E7, U+1F1EA, U+1F1EC, U+1F1EF, U+1F1F5, U+1F1F8;
+  font-display: swap;
+}
+
 :root {
   font-family: 'DM Sans', 'Yu Gothic', 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif;
   color: #22261f;
@@ -101,6 +109,7 @@ svg { flex: none; }
   appearance: none;
   outline: 0;
   background: transparent;
+  font-family: 'Language Flags', 'DM Sans', 'Yu Gothic', 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif;
   font-size: .88rem;
   font-weight: 650;
   cursor: pointer;
@@ -418,18 +427,34 @@ body:has(dialog[open]) { overflow: hidden; }
   text-underline-offset: 3px;
 }
 .selection-actions button:disabled { color: var(--muted); }
-.settings-options {
+.settings-options, .line-network-options {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.settings-options {
   grid-auto-rows: max-content;
   align-content: start;
-  gap: 8px;
   min-height: 0;
   padding: 3px;
   margin: 0 -3px 7px;
   overflow: auto;
   overscroll-behavior: contain;
 }
+.line-network {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+.line-network + .line-network {
+  margin-top: 6px;
+  border-top: 1px solid var(--border);
+}
+.line-network h3 {
+  margin: 8px 0;
+  font-size: .95rem;
+  line-height: 1.35;
+}
+.line-network-options .line-label { min-width: 0; overflow-wrap: anywhere; }
 .no-station-matches { grid-column: 1 / -1; padding-block: 12px; color: var(--muted); }
 .line-option {
   display: flex;
@@ -489,12 +514,11 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 
 @media (max-width: 460px) {
-  .settings-options { grid-template-columns: 1fr; }
+  .settings-options, .line-network-options { grid-template-columns: 1fr; }
   .card-navigation { gap: 8px; }
   .card-navigation .line-count { font-size: .76rem; }
 
   :lang(ja-Hrkt) .brand { white-space: nowrap; }
-  .header:lang(ja-Hrkt) .language-control select { width: 57px; }
   :lang(ja-Hrkt) .reveal-controls .button {
     gap: 5px;
     padding-inline: 5px;

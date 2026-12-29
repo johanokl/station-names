@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref, watch } from 'vue'
 import LineLabel from './LineLabel.vue'
-import { gameLines, lines, playableStations, stations, toHiragana } from './stations.js'
+import { gameLineGroups, gameLines, lines, playableStations, stations, toHiragana } from './stations.js'
 import { kanaJapanese } from './strings.js'
 
 const props = defineProps({
@@ -107,10 +107,20 @@ defineExpose({ open })
         <button type="button" @click="draftLines = []">{{ copy.clear }}</button>
       </div>
       <div class="settings-options">
-        <label v-for="id in gameLines" :key="id" class="line-option">
-          <LineLabel :line="lines[id]" :copy="copy" :language="language" />
-          <input v-model="draftLines" type="checkbox" :value="id" />
-        </label>
+        <section
+          v-for="group in gameLineGroups"
+          :key="group.id"
+          class="line-network"
+          :aria-labelledby="`network-${group.id}`"
+        >
+          <h3 :id="`network-${group.id}`">{{ copy.network(group) }}</h3>
+          <div class="line-network-options">
+            <label v-for="id in group.lineIds" :key="id" class="line-option">
+              <LineLabel :line="lines[id]" :copy="copy" :language="language" />
+              <input v-model="draftLines" type="checkbox" :value="id" />
+            </label>
+          </div>
+        </section>
       </div>
     </section>
 
@@ -126,7 +136,9 @@ defineExpose({ open })
         />
         <select v-model="lineFilter" :aria-label="copy.stationLineFilter">
           <option value="">{{ copy.allLines }}</option>
-          <option v-for="id in gameLines" :key="id" :value="id">{{ copy.line(lines[id]) }}</option>
+          <optgroup v-for="group in gameLineGroups" :key="group.id" :label="copy.network(group)">
+            <option v-for="id in group.lineIds" :key="id" :value="id">{{ copy.line(lines[id]) }}</option>
+          </optgroup>
         </select>
       </div>
       <div class="selection-actions">

@@ -6,7 +6,7 @@ import LineLabel from './LineLabel.vue'
 import SettingsDialog from './SettingsDialog.vue'
 import SplashScreen from './SplashScreen.vue'
 import {
-  gameLines, gameLinesV2, gameLinesV3, gameLinesV4, gameLinesV5, lines,
+  gameLines, gameLinesV2, gameLinesV3, gameLinesV4, gameLinesV5, gameLinesV6, lines,
   originalGameLines, playableStations, preKobeGameLines, stations,
 } from './stations.js'
 import { kanaJapanese, languages, strings } from './strings.js'
@@ -30,6 +30,7 @@ const previousDefaults = [
   gameLinesV3,
   gameLinesV4,
   gameLinesV5,
+  gameLinesV6,
 ]
 const oldDefaults = previousDefaults[saved?.version ?? 0]?.every((id) => savedLines.includes(id))
 const enabled = ref(oldDefaults ? [...gameLines] : gameLines.filter((id) => savedLines.includes(id)))
@@ -61,7 +62,7 @@ watch([language, enabled, disabled, splashEnabled], () => {
   document.title = copy.value.brand
   try {
     localStorage.setItem(storageKey, JSON.stringify({
-      version: 6,
+      version: 7,
       language: language.value,
       lines: enabled.value,
       disabledStations: [...disabled.value],
