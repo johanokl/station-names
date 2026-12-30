@@ -4,7 +4,7 @@ import { kanaJapanese, languages } from './strings.js'
 
 defineProps({ label: { type: String, required: true } })
 const language = defineModel({ type: String, required: true })
-const flags = { en: '🇬🇧', sv: '🇸🇪', ja: '🇯🇵', [kanaJapanese]: '🇯🇵' }
+const flags = { en: '🇬🇧', ja: '🇯🇵', [kanaJapanese]: '🇯🇵' }
 </script>
 
 <template>

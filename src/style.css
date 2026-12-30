@@ -26,7 +26,7 @@
 @font-face {
   font-family: 'Language Flags';
   src: url('./assets/language-flags.woff2') format('woff2');
-  unicode-range: U+1F1E7, U+1F1EA, U+1F1EC, U+1F1EF, U+1F1F5, U+1F1F8;
+  unicode-range: U+1F1E7, U+1F1EC, U+1F1EF, U+1F1F5;
   font-display: swap;
 }
 
@@ -573,6 +573,7 @@ svg { flex: none; }
   font-size: calc(clamp(.85rem, min(5cqw, 9cqh), 1.33rem) * var(--hint-scale));
 }
 .station-lines .line-label { overflow-wrap: anywhere; }
+.station-lines .line-badge { align-self: flex-start; }
 .station-lines .line-name { font-size: calc(var(--line-name-size) * var(--hint-scale)); }
 .station-lines .line-label small { font-size: calc(clamp(.8rem, min(3.8cqw, 7cqh), 1rem) * var(--hint-scale)); }
 .line-label { display: flex; align-items: center; gap: 10px; }

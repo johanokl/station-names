@@ -1,12 +1,5 @@
 export const kanaJapanese = 'ja-Hrkt'
-export const languages = { en: 'English', sv: 'Svenska', ja: '日本語', [kanaJapanese]: 'かな' }
-
-// Keep the same railway names in both Latin-script interfaces.
-const latinLineNames = {
-  line: (line) => line.romaji,
-  secondary: (line) => line.name,
-  network: (group) => group.romaji,
-}
+export const languages = { en: 'English', ja: '日本語', [kanaJapanese]: 'かな' }
 
 export const strings = {
   en: {
@@ -52,52 +45,9 @@ export const strings = {
     emptyHelp: 'Select at least one train line in Settings to play.',
     noStations: 'No stations available',
     noStationsHelp: 'In Settings, select at least one station on a line you’ve chosen.',
-    ...latinLineNames,
-  },
-  sv: {
-    brand: 'Stationsnamn',
-    start: 'Starta',
-    returnToSplash: 'Tillbaka till startskärmen',
-    hideSplash: 'Hoppa över startskärmen',
-    display: 'Visning',
-    matchStations: 'Gruppera matchande stationer',
-    matchStationsHelp: 'Visa alla stationer i spelet med samma första och sista tecken på ett kort.',
-    showSplash: 'Visa startskärmen',
-    splashWhen: 'Varje gång du öppnar spelet',
-    pauseTrains: 'Pausa tågen',
-    resumeTrains: 'Starta tågen igen',
-    instructions: 'Gissa namnet på en japansk station med hjälp av första och sista tecknet.',
-    clue: 'Stationsnamn',
-    kanaCount: (count) => `${count} tecken`,
-    matchCount: (count) => `${count} matchande stationer`,
-    hidden: 'Dolt tecken',
-    showLines: 'Visa linjer',
-    hideLines: 'Dölj linjer',
-    showAnswer: (multiple) => multiple ? 'Visa svaren' : 'Visa svaret',
-    hideAnswer: (multiple) => multiple ? 'Dölj svaren' : 'Dölj svaret',
-    previous: 'Föregående',
-    next: 'Nästa',
-    settings: 'Inställningar',
-    language: 'Språk',
-    chooseLines: 'Linjer',
-    settingsHelp: 'Välj vilka linjer som ska ingå i spelet.',
-    chooseStations: 'Stationer',
-    stationSettingsHelp: 'Avmarkera de stationer du vill hoppa över.',
-    searchStations: 'Sök efter en station',
-    stationLineFilter: 'Filtrera stationer efter linje',
-    allLines: 'Alla linjer',
-    enableAllStations: 'Markera alla stationer',
-    noMatches: 'Inga stationer hittades.',
-    selectAll: 'Markera alla',
-    clear: 'Avmarkera alla',
-    done: 'Klar',
-    lineCount: (count) => `${count} ${count === 1 ? 'linje vald' : 'linjer valda'}`,
-    stationCount: (count) => `${count} ${count === 1 ? 'station' : 'stationer'} i spelet`,
-    empty: 'Inga linjer valda',
-    emptyHelp: 'Välj minst en linje i inställningarna för att börja spela.',
-    noStations: 'Inga stationer att visa',
-    noStationsHelp: 'Gå till inställningarna och markera minst en station på någon av de valda linjerna.',
-    ...latinLineNames,
+    line: (line) => line.romaji,
+    secondary: (line) => line.name,
+    network: (group) => group.romaji,
   },
   ja: {
     brand: '駅名当て',

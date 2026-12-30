@@ -26,10 +26,9 @@ mode starts a new deck.
 
 ## Language and settings
 
-The game opens in Japanese on your first visit. Use the language menu on the
-opening screen or in the game header to choose **English**, **Svenska**, or
-**日本語**. For Japanese without kanji in the instructions and station names,
-choose **かな**. You can switch languages without losing your place.
+opening screen or in the game header to choose **English** or **日本語**. For
+Japanese without kanji in the instructions and station names, choose **かな**.
+You can switch languages without losing your place.
 
 - **Settings → Train lines** lets you choose which lines to practice. To learn
   one route at a time, choose **Clear all** and then select a line.
@@ -101,8 +100,8 @@ npm run preview
 - [Station data](src/stations.js) contains the line names, station readings,
   and connections. A route ID prefixed with `~` marks a nearby transfer used
   only as a clue.
-- [Interface text](src/strings.js) contains the translations for all three
-  languages and the Japanese kana option.
+- [Interface text](src/strings.js) contains the English and Japanese translations,
+  including the kana-only option.
 - [The train renderer](src/splash-trains.js) defines the train models and
   draws the cars. [The opening screen](src/SplashScreen.vue) animates them.
 
