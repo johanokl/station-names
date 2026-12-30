@@ -189,6 +189,7 @@ resetGame()
     ref="splashScreen"
     v-model:language="language"
     :copy="copy"
+    :enabled-lines="enabled"
     :hide-splash="!splashEnabled"
     @start="startGame"
     @update:hide-splash="splashEnabled = !$event"

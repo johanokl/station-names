@@ -1,13 +1,14 @@
 <script setup>
 import { ArrowRight, Pause, Play } from '@lucide/vue'
-import { computed, ref, watchPostEffect } from 'vue'
+import { computed, ref, watch, watchPostEffect } from 'vue'
 import landscape from './assets/splash-landscape.webp'
 import LanguageSelect from './LanguageSelect.vue'
-import { gameLines, lines } from './stations.js'
+import { lines } from './stations.js'
 import { drawTrain, trainLayout, trainModels } from './splash-trains.js'
 
-defineProps({
+const props = defineProps({
   copy: { type: Object, required: true },
+  enabledLines: { type: Array, required: true },
   hideSplash: { type: Boolean, required: true },
 })
 const emit = defineEmits(['start', 'update:hideSplash'])
@@ -17,10 +18,12 @@ const heading = ref(null)
 const trainStrip = ref(null)
 const pass = ref(0)
 const paused = ref(false)
+const availableLines = computed(() => props.enabledLines.filter(id => Object.hasOwn(trainModels, id)))
 let remainingLines = []
 
 function drawLine(previous) {
-  if (!remainingLines.length) remainingLines = [...gameLines]
+  if (!remainingLines.length) remainingLines = [...availableLines.value]
+  if (!remainingLines.length) return
   const choices = remainingLines.length > 1 ? remainingLines.filter((id) => id !== previous) : remainingLines
   const selected = choices[Math.floor(Math.random() * choices.length)]
   remainingLines.splice(remainingLines.indexOf(selected), 1)
@@ -29,13 +32,20 @@ function drawLine(previous) {
 
 const lineId = ref(drawLine())
 const line = computed(() => lines[lineId.value])
-const train = computed(() => trainModels[line.value.id])
-const layout = computed(() => trainLayout(train.value))
+const train = computed(() => trainModels[lineId.value])
+const monorail = computed(() => train.value?.runningGear === 'monorail')
+const guideway = computed(() => train.value?.runningGear === 'guideway')
+const layout = computed(() => train.value && trainLayout(train.value))
 
 function nextTrain() {
   lineId.value = drawLine(lineId.value)
   pass.value++
 }
+
+watch(availableLines, () => {
+  remainingLines = []
+  nextTrain()
+})
 
 watchPostEffect((onCleanup) => {
   const strip = trainStrip.value
@@ -90,13 +100,22 @@ defineExpose({ focusHeading: () => heading.value?.focus() })
       </div>
     </div>
 
-    <div class="splash-scene">
+    <div class="splash-scene" :class="{ 'monorail-scene': monorail, 'guideway-scene': guideway }">
       <img class="splash-landscape" :src="landscape" alt="" />
       <div
+        v-if="monorail || guideway"
+        class="splash-guideway"
+        :class="monorail ? 'monorail-guideway' : 'rubber-tire-guideway'"
+        aria-hidden="true"
+      >
+        <span v-for="pier in 5" :key="pier" class="guideway-pier"></span>
+      </div>
+      <div
+        v-if="train"
         :key="pass"
         class="splash-train"
         :class="{ 'first-pass': pass === 0, 'reverse-pass': pass % 2, 'train-paused': paused }"
-        :style="{ '--cars': train?.cars ?? 4 }"
+        :style="{ '--cars': train.cars }"
         aria-hidden="true"
         @animationend.self="nextTrain"
       >
@@ -108,12 +127,12 @@ defineExpose({ focusHeading: () => heading.value?.focus() })
           ></canvas>
         </div>
       </div>
-      <div class="splash-scene-controls">
+      <div v-if="train" class="splash-scene-controls">
         <div class="splash-line">
           <span class="line-badge" :style="{ '--line-color': line.color }">{{ line.badge }}</span>
           <span>
             <span class="line-name">{{ copy.line(line) }}</span>
-            <small v-if="train">{{ train.model }}</small>
+            <small>{{ train.model }}</small>
           </span>
         </div>
         <button
@@ -227,12 +246,74 @@ defineExpose({ focusHeading: () => heading.value?.focus() })
   object-position: 50% var(--rail-level);
 }
 
+.monorail-scene, .guideway-scene {
+  --guideway-level: 48%;
+  --train-height: min(calc(var(--landscape-height) * .35), 54cqh);
+  --beam-depth: clamp(9px, calc(var(--train-height) / 12), 30px);
+}
+
+.guideway-scene {
+  --guideway-level: 55%;
+  --beam-depth: clamp(12px, calc(var(--train-height) / 10), 34px);
+}
+
+.splash-guideway {
+  position: absolute;
+  inset: var(--guideway-level) 0 calc(100% - var(--rail-level));
+  display: flex;
+  justify-content: space-around;
+  padding-top: var(--beam-depth);
+}
+
+.splash-guideway::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--beam-depth);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 calc(20% - 1px), #575e5b66 calc(20% - 1px) 20%),
+    linear-gradient(180deg, #dad8ce 0 12%, #b5b8af 12% 24%, #9ea7a0 24% 86%, #697772 86%);
+}
+
+.rubber-tire-guideway::after {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 calc(20% - 1px), #575e5b66 calc(20% - 1px) 20%),
+    linear-gradient(180deg, #adb7ae 0 12%, #697973 12% 26%, #b0b8ac 26% 85%, #748278 85%);
+}
+
+.guideway-pier {
+  position: relative;
+  width: clamp(17px, 2.8cqw, 38px);
+  background: linear-gradient(90deg, #a9aea3 0 20%, #909a93 20% 78%, #68766e 78%);
+}
+
+.guideway-pier::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 170%;
+  height: clamp(6px, 2cqh, 15px);
+  transform: translateX(-50%);
+  clip-path: polygon(0 0, 100% 0, 78% 100%, 22% 100%);
+  background: #78837c;
+}
+
 .splash-train {
   position: absolute;
   /* The wheels end at row 94 of the 96-unit train drawing. */
   bottom: calc(100% - var(--rail-level) - var(--train-height) / 48);
   left: 0;
   animation: train-east calc(4s + var(--cars) * .9s) linear both;
+}
+
+.monorail-scene .splash-train {
+  /* The running beam enters the skirts at row 90 of the 96-unit drawing. */
+  bottom: calc(100% - var(--guideway-level) - var(--train-height) / 16);
+}
+
+.guideway-scene .splash-train {
+  bottom: calc(100% - var(--guideway-level) - var(--train-height) / 48);
 }
 
 .train-cars {
@@ -293,6 +374,7 @@ defineExpose({ focusHeading: () => heading.value?.focus() })
 
 @media (max-width: 650px) {
   .splash-train { animation-duration: calc(2.6s + var(--cars) * .8s); }
+  .guideway-pier:nth-child(even) { display: none; }
 }
 
 @media (orientation: landscape) and (max-height: 510px) {

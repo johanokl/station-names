@@ -275,9 +275,9 @@ export const trainModels = {
     stripes: [[58, 25, '#35624c']], pantographs: { 2: [.67] },
   },
   MO: {
-    model: '10000', cars: 6, length: 160, doors: 2, runningGear: 'monorail',
-    cab: { rake: 25, width: 41, frame: '#e9ece3', glass: [33, 35, 28], lights: [60, 7, 4], cheek: '#167a81' },
-    stripes: [[58, 12, '#2f989b'], [70, 5, '#80b65d']], side: 'monorail', mark: 'TOKYO MONORAIL',
+    model: '10000', cars: 6, length: 160, doors: 2, doorWidth: 21, runningGear: 'monorail',
+    body: '#e1e5e3', cab: { rake: 20, width: 39 },
+    side: 'monorail', mark: 'TOKYO MONORAIL',
   },
   U: {
     model: '7500', cars: 6, length: 105, doors: 1, doorWidth: 22, body: '#e1e5e1', runningGear: 'guideway',
@@ -286,13 +286,13 @@ export const trainModels = {
   },
   NS: {
     model: '2020', cars: 6, length: 91, doors: 1, doorWidth: 20, body: '#e9eae5', runningGear: 'guideway',
+    roofColor: '#a8b4ad',
     cab: { rake: 6, width: 32, frame: '#2c3d39', glass: [33, 27, 29], lights: [67, 6, 3], cheek: '#58a64e' },
     stripes: [[57, 14, '#58a64e'], [71, 4, '#83b962']], mark: 'NEW SHUTTLE',
   },
 }
 
 const height = 96
-const gap = 5
 const steel = '#d8ddda'
 const glass = '#253a43'
 
@@ -321,14 +321,18 @@ function windowPane(ctx, x, y, width, height, mullions = false) {
   }
 }
 
-function drawMark(ctx, label, x, y, size, color, mirrored) {
+function drawMark(ctx, label, x, y, size, color, mirrored, width) {
   ctx.save()
   ctx.translate(x, y)
   if (mirrored) ctx.scale(-1, 1)
   ctx.textAlign = mirrored ? 'right' : 'left'
   ctx.font = `bold ${size}px sans-serif`
-  ctx.fillStyle = color
-  ctx.fillText(label, 0, 0)
+  const fittedSize = size * Math.min(1, width / ctx.measureText(label).width)
+  if (fittedSize >= 4) {
+    ctx.font = `bold ${fittedSize}px sans-serif`
+    ctx.fillStyle = color
+    ctx.fillText(label, 0, 0)
+  }
   ctx.restore()
 }
 
@@ -353,13 +357,31 @@ function drawPantograph(ctx, x, type, folded = false) {
   rounded(ctx, '#323b40', contact - 8, folded ? 15 : 4, 16, 2.2, 1)
 }
 
-function drawRoof(ctx, train, number) {
-  const { length, roofColor = '#828b8c', pantographs, pantographType, spare } = train
-  rounded(ctx, roofColor, length * .08, 25, length * .84, 8, 4)
-  rounded(ctx, '#929c9d', length * .31, 20, length * .38, 9, 3)
-  rounded(ctx, '#b3baba', length * .32, 20, length * .36, 2, 1)
-  for (const x of pantographs?.[number] ?? []) drawPantograph(ctx, length * x, pantographType)
-  if (spare?.[number]) drawPantograph(ctx, length * spare[number], pantographType, true)
+function drawRoof(ctx, train, number, leftShoulder, rightShoulder) {
+  const { length, roofColor = '#828b8c', pantographs, pantographType, spare, runningGear } = train
+  // Keep the roof cap and equipment above the flat part of the body.
+  const left = Math.max(length * .08, leftShoulder + 2)
+  const right = Math.min(length * .92, rightShoulder - 2)
+  rounded(ctx, roofColor, left, 25, right - left, 8, 4)
+
+  const mounts = (pantographs?.[number] ?? []).map(position => ({ position }))
+  if (spare?.[number]) mounts.push({ position: spare[number], folded: true })
+  let equipmentLeft = left + 3
+  let equipmentRight = right - 3
+  for (const { position, folded } of mounts) {
+    const x = Math.max(left + 17, Math.min(right - 17, length * position))
+    if (x < length / 2) equipmentLeft = Math.max(equipmentLeft, x + 16)
+    else equipmentRight = Math.min(equipmentRight, x - 16)
+    drawPantograph(ctx, x, pantographType, folded)
+  }
+
+  const equipmentWidth = Math.min(length * .38, equipmentRight - equipmentLeft)
+  if (equipmentWidth > 6) {
+    const x = Math.max(equipmentLeft, Math.min(equipmentRight - equipmentWidth, (length - equipmentWidth) / 2))
+    const y = runningGear === 'guideway' ? 22 : 20
+    rounded(ctx, '#929c9d', x, y, equipmentWidth, 29 - y, 3)
+    rounded(ctx, '#b3baba', x + 2, y, equipmentWidth - 4, 2, 1)
+  }
 }
 
 function drawBogie(ctx, center, thirdRail = false) {
@@ -374,16 +396,20 @@ function drawBogie(ctx, center, thirdRail = false) {
 function drawChassis(ctx, train, first, last) {
   const { length, collection, runningGear } = train
   if (runningGear === 'monorail') {
-    // A straddle-beam monorail hides its running wheels inside the skirts.
-    rounded(ctx, '#45545b', 8, 78, length - 16, 14, 3)
-    rounded(ctx, '#65757b', 13, 84, length - 26, 3, 1)
+    rounded(ctx, '#47565d', 7, 77, length - 14, 14, 3)
+    rounded(ctx, '#9eabad', 9, 80, length - 18, 7, 2)
+    for (const center of [length * .23, length * .77]) {
+      // The bogie shrouds come down over the sides of the running beam.
+      rounded(ctx, '#56676e', center - 16, 84, 32, 10, 2.5)
+      rounded(ctx, '#74858a', center - 13, 85, 26, 2, 1)
+    }
     return
   }
   if (runningGear === 'guideway') {
-    rounded(ctx, '#4b5558', 8, 77, length - 16, 12, 2)
     for (const center of [length * .25, length * .75]) {
-      rounded(ctx, '#303b41', center - 7, 84, 14, 10, 3)
+      rounded(ctx, '#303b41', center - 7, 81, 14, 13, 6)
     }
+    rounded(ctx, '#4b5558', 8, 77, length - 16, 12, 2)
     return
   }
   rounded(ctx, '#41494b', 9, 77, length - 18, 10, 2)
@@ -392,7 +418,32 @@ function drawChassis(ctx, train, first, last) {
   if (!train.articulated || last) drawBogie(ctx, length * .79, collection === 'third rail')
 }
 
-function drawSidePaint(ctx, train) {
+function drawGangway(ctx, train, gap) {
+  const { length, articulated, runningGear } = train
+  const center = length + gap / 2
+  const enclosedJoint = articulated || runningGear
+  const top = enclosedJoint ? 30 : 34
+  const bottom = enclosedJoint ? 83 : 80
+  if (articulated) drawBogie(ctx, center)
+
+  // The coupler sits below the floor of the covered passage.
+  rounded(ctx, '#343e43', length - 4, 79, gap + 8, 8, 1.5)
+  rounded(ctx, '#30393d', length - 3, top, gap + 6, bottom - top, 1.5)
+
+  // The folds remain visible in the narrow seam between the car ends.
+  const bellows = ctx.createLinearGradient(length - 1, 0, length + gap + 1, 0)
+  bellows.addColorStop(0, '#303a3e')
+  bellows.addColorStop(.25, '#566367')
+  bellows.addColorStop(.5, '#394448')
+  bellows.addColorStop(.75, '#536064')
+  bellows.addColorStop(1, '#303a3e')
+  ctx.fillStyle = bellows
+  ctx.fillRect(length - 1, top + 2, gap + 2, bottom - top - 4)
+  ctx.fillStyle = '#626e70'
+  ctx.fillRect(length - 2, bottom - 3, gap + 4, 1)
+}
+
+function drawSidePaint(ctx, train, index) {
   const { length, stripes = [], side } = train
   for (const [y, h, color] of stripes) {
     ctx.fillStyle = color
@@ -414,7 +465,17 @@ function drawSidePaint(ctx, train) {
   } else if (side === 'kabuki') {
     polygon(ctx, '#b03848', [[0, 71], [length, 71], [length, 74], [0, 79]])
   } else if (side === 'monorail') {
-    polygon(ctx, '#7fb85b', [[0, 74], [length * .47, 61], [length, 60], [length, 66], [length * .52, 69], [0, 80]])
+    const blue = '#294f86'
+    const skyBlue = '#56a6cb'
+    const colors = [blue, blue, skyBlue, skyBlue, skyBlue, blue, blue]
+    const band = ctx.createLinearGradient(0, 0, length, 0)
+    band.addColorStop(0, colors[index])
+    band.addColorStop(1, colors[index + 1])
+    ctx.fillStyle = band
+    ctx.fillRect(0, 36, length, 24)
+    ctx.fillStyle = '#88ae45'
+    ctx.fillRect(0, 29, length, 5)
+    ctx.fillRect(0, 68, length, 5)
   } else if (side === 'yurikamome') {
     polygon(ctx, '#457caf', [[0, 45], [length, 61], [length, 69], [0, 53]])
   } else if (side === 'seibu') {
@@ -427,8 +488,23 @@ function drawSidePaint(ctx, train) {
   }
 }
 
+function drawMonorailCab(ctx, leading) {
+  polygon(ctx, '#8db247', [[0, 28], [30, 28], [38, 38], [37, 70], [28, 81], [0, 83]])
+  polygon(ctx, '#263238', [[0, 31], [26, 31], [33, 41], [31, 66], [24, 77], [0, 80]])
+  polygon(ctx, '#45646f', [[1, 39], [22, 39], [27, 45], [25, 55], [1, 61]])
+  polygon(ctx, '#688591', [[2, 41], [21, 41], [25, 45], [1, 48]])
+  rounded(ctx, '#a8c6ca', 16, 62, 10, 2, 1)
+  rounded(ctx, leading ? '#f9efca' : '#c75b58', 6, 63, 8, 4, 2)
+  rounded(ctx, '#2e3537', 12, 34, 14, 3, 1)
+  rounded(ctx, '#d2ad66', 15, 35, 8, 1, .5)
+}
+
 function drawCab(ctx, train, leading, mirrored) {
   const { cab, body } = train
+  if (train.runningGear === 'monorail') {
+    drawMonorailCab(ctx, leading)
+    return
+  }
   const [glassY, glassWidth, glassHeight] = cab.glass
   const [lightY, lightWidth, lightHeight] = cab.lights
 
@@ -448,17 +524,19 @@ function drawCab(ctx, train, leading, mirrored) {
   rounded(ctx, '#394145', lampX - 1, lampY - 1, lightWidth + 2, lightHeight + 2, 2)
   rounded(ctx, leading ? '#fff0b3' : '#ca625b', lampX, lampY, lightWidth, lightHeight, lightHeight / 2)
   polygon(ctx, '#596369', [[1, 77], [25, 77], [19, 83], [2, 84]])
-  if (cab.mark) drawMark(ctx, cab.mark, 7, 72, 7, '#f6e8d6', mirrored)
+  if (cab.mark) drawMark(ctx, cab.mark, 7, 72, 7, '#f6e8d6', mirrored, cab.width - 11)
 }
 
-function drawPassengerSide(ctx, train, first, last) {
+function drawPassengerSide(ctx, train, first, last, reverse) {
   const { length, doors, doorWidth = 19, doorSurround, doorColor, doorCircle, doorEdge, windowMullions, cab } = train
   const left = first ? cab.width + 4 : 7
   const right = length - (last ? cab.width + 4 : 7)
   const centers = train.doorCenters ?? Array.from({ length: doors }, (_, index) => (index + .5) / doors)
   let previousEdge = left
+  let markPanel
   function drawWindows(x, width) {
     if (width <= 6) return
+    if (train.mark && (!markPanel || width > markPanel.width)) markPanel = { x, width }
     if (train.doubleDeck) {
       windowPane(ctx, x, 34, width, 14, true)
       windowPane(ctx, x, 59, width, 13, true)
@@ -493,28 +571,33 @@ function drawPassengerSide(ctx, train, first, last) {
     if (!first) rounded(ctx, glass, 9, 43, 11, 11, 5.5)
     if (!last) rounded(ctx, glass, length - 20, 43, 11, 11, 5.5)
   }
+  if (markPanel) {
+    drawMark(ctx, train.mark, markPanel.x, 76, 5.5, train.markColor ?? '#384b53', reverse, markPanel.width)
+  }
 }
 
 function drawCar(ctx, train, index, reverse) {
   const { length, cars, body, cab } = train
   const first = index === 0
   const last = index === cars - 1
-  const leftRake = first ? cab.rake : 5
-  const rightRake = last ? cab.rake : 5
+  const leftEdge = first ? 2 : 1
+  const rightEdge = length - (last ? 2 : 1)
+  const leftRoof = first ? cab.rake + 3 : 5
+  const rightRoof = length - (last ? cab.rake + 3 : 5)
   drawChassis(ctx, train, first, last)
-  drawRoof(ctx, train, index + 1)
+  drawRoof(ctx, train, index + 1, leftRoof, rightRoof)
 
   ctx.save()
   ctx.beginPath()
-  ctx.moveTo(2, 77)
-  ctx.lineTo(2, 48)
-  ctx.quadraticCurveTo(leftRake * .37, 30, leftRake + 3, 28)
-  ctx.lineTo(length - rightRake - 3, 28)
-  ctx.quadraticCurveTo(length - rightRake * .37, 30, length - 2, 48)
-  ctx.lineTo(length - 2, 77)
-  ctx.quadraticCurveTo(length - 3, 83, length - 10, 83)
-  ctx.lineTo(10, 83)
-  ctx.quadraticCurveTo(3, 83, 2, 77)
+  ctx.moveTo(leftEdge, 77)
+  ctx.lineTo(leftEdge, first ? 48 : 33)
+  ctx.quadraticCurveTo(first ? cab.rake * .37 : leftEdge, 30, leftRoof, 28)
+  ctx.lineTo(rightRoof, 28)
+  ctx.quadraticCurveTo(last ? length - cab.rake * .37 : rightEdge, 30, rightEdge, last ? 48 : 33)
+  ctx.lineTo(rightEdge, 77)
+  ctx.quadraticCurveTo(last ? length - 3 : rightEdge, 83, length - (last ? 10 : 5), 83)
+  ctx.lineTo(first ? 10 : 5, 83)
+  ctx.quadraticCurveTo(first ? 3 : leftEdge, 83, leftEdge, 77)
   ctx.closePath()
   ctx.clip()
 
@@ -522,11 +605,10 @@ function drawCar(ctx, train, index, reverse) {
   ctx.fillRect(0, 28, length, 56)
   ctx.fillStyle = '#ffffff64'
   ctx.fillRect(0, 29, length, 2.5)
-  drawSidePaint(ctx, train)
+  drawSidePaint(ctx, train, index)
   ctx.fillStyle = '#313e4a27'
   ctx.fillRect(0, 78, length, 5)
-  drawPassengerSide(ctx, train, first, last)
-  if (train.mark) drawMark(ctx, train.mark, length * .43, 76, 5.5, train.markColor ?? '#384b53', reverse)
+  drawPassengerSide(ctx, train, first, last, reverse)
 
   if (first) drawCab(ctx, train, false, reverse)
   if (last) {
@@ -539,21 +621,23 @@ function drawCar(ctx, train, index, reverse) {
 
 export function trainLayout(appearance) {
   const train = { length: 222, doors: 4, body: steel, ...appearance }
+  const gap = train.articulated ? 1.5 : 2.5
   const step = train.length + gap
   return {
     train,
     height,
+    gap,
     width: step * train.cars - gap,
     cars: Array.from({ length: train.cars }, (_, index) => ({
       x: step * index,
-      // Leave room to paint the coupling and, on the tram, the shared bogie.
-      width: index === train.cars - 1 ? train.length : step + (train.articulated ? 14 : 2),
+      // Leave room to paint the gangway and any shared bogie.
+      width: index === train.cars - 1 ? train.length : step + (train.articulated ? 16 : 4),
     })),
   }
 }
 
 export function drawTrain(strip, layout, reverse, displayHeight, devicePixelRatio) {
-  const { train, cars } = layout
+  const { train, cars, gap } = layout
   const area = cars.reduce((total, car) => total + car.width * height, 0)
   const widestCar = Math.max(...cars.map(car => car.width))
   // Each car has its own texture. Limit the total backing store on giant screens.
@@ -566,10 +650,7 @@ export function drawTrain(strip, layout, reverse, displayHeight, devicePixelRati
     const ctx = canvas.getContext('2d')
     if (!ctx) continue
     ctx.scale(canvas.width / car.width, canvas.height / height)
-    if (index < cars.length - 1) {
-      if (train.articulated) drawBogie(ctx, train.length + gap / 2)
-      rounded(ctx, '#465154', train.length - 2, train.articulated ? 37 : 46, gap + 4, train.articulated ? 42 : 29, 1)
-    }
+    if (index < cars.length - 1) drawGangway(ctx, train, gap)
     const special = train.specialCar
     drawCar(ctx, special?.numbers.includes(index + 1) ? { ...train, ...special } : train, index, reverse)
   }
